@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VISUAL ARM — PHOSPHOR LAB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Major+Mono+Display&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07100b; --bg-2:#0b1a12; --panel:#0d1a13; --panel-2:#112418;
+    --grid:rgba(60,180,120,.08);
+    --amber:#ffb000; --amber-dim:#a07000;
+    --phos:#4df28a; --phos-dim:#1f6b3a; --phos-hot:#c9ffde;
+    --cyan:#6ad2ff; --red:#ff4a4a;
+    --ink:#d9ffe6; --ink-dim:#6fa184;
+    --rule:#214a32; --scan:rgba(77,242,138,.035);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:radial-gradient(1200px 800px at 20% -10%, #0e2419 0%, var(--bg) 60%) fixed, var(--bg);
+    color:var(--ink);
+    font-family:'Share Tech Mono', ui-monospace, monospace;
+    font-size:13px; letter-spacing:.02em; overflow:hidden; user-select:none;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:60;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 2px, var(--scan) 2px 3px),
+      radial-gradient(1200px 800px at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%);
+    mix-blend-mode:screen;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:61;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.95  0 0 0 0 0.55  0 0 0 .08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity:.4; mix-blend-mode:screen;
+  }
+
+  .app{display:grid; grid-template-rows:46px 1fr 28px; height:100%}
+  header.top{
+    display:flex; align-items:center; gap:24px; padding:0 18px;
+    border-bottom:1px solid var(--rule);
+    background:linear-gradient(180deg, #0b1a13 0%, #091510 100%);
+    position:relative; z-index:2;
+  }
+  header.top::after{
+    content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+    background:linear-gradient(90deg, transparent, var(--phos) 50%, transparent); opacity:.6;
+  }
+  .brand{
+    font-family:'Major Mono Display', monospace;
+    color:var(--phos); text-shadow:0 0 12px rgba(77,242,138,.55);
+    font-size:18px; letter-spacing:.18em;
+  }
+  .brand .dot{color:var(--amber); text-shadow:0 0 10px rgba(255,176,0,.6)}
+  .meter{display:flex; align-items:baseline; gap:8px; color:var(--ink-dim);
+    font-size:11px; text-transform:uppercase; letter-spacing:.2em}
+  .meter b{font-family:'VT323', monospace; color:var(--amber);
+    font-size:20px; letter-spacing:.05em; text-shadow:0 0 8px rgba(255,176,0,.5);
+    min-width:4ch; text-align:right}
+  .meter.phos b{color:var(--phos); text-shadow:0 0 8px rgba(77,242,138,.6)}
+  .status-dot{width:8px; height:8px; border-radius:50%;
+    background:var(--phos); box-shadow:0 0 10px var(--phos);
+    animation:breathe 1.6s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.4}}
+  .spacer{flex:1}
+  .legend{font-size:10px; letter-spacing:.3em; color:var(--ink-dim); text-transform:uppercase}
+
+  main{display:grid; grid-template-columns:360px 1fr 360px; gap:1px;
+    background:var(--rule); min-height:0}
+  main > section{background:var(--panel); display:flex; flex-direction:column; min-height:0; position:relative}
+  .panel-head{
+    display:flex; align-items:center; gap:10px; padding:10px 14px;
+    border-bottom:1px solid var(--rule);
+    background:linear-gradient(180deg, #0d1a13 0%, #0a1510 100%);
+    text-transform:uppercase; letter-spacing:.3em;
+    font-size:10px; color:var(--phos);
+  }
+  .panel-head .tag{
+    font-family:'VT323', monospace;
+    background:var(--phos); color:#001609;
+    padding:1px 6px; letter-spacing:.1em; font-size:13px; text-shadow:none;
+  }
+  .panel-head .ghost{color:var(--ink-dim); letter-spacing:.2em}
+
+  .left{overflow:auto}
+  .doc{padding:16px 18px; line-height:1.55}
+  .doc h3{font-family:'Major Mono Display', monospace; color:var(--phos);
+    font-size:12px; letter-spacing:.3em; margin:18px 0 10px;
+    text-shadow:0 0 8px rgba(77,242,138,.4)}
+  .doc h3:first-child{margin-top:0}
+  .doc p{color:var(--ink-dim); margin:6px 0}
+  .doc .k{color:var(--amber); font-family:'VT323'; font-size:16px; letter-spacing:.05em}
+  .doc .m{color:var(--phos); font-family:'VT323'; font-size:16px}
+  .doc .kv{display:grid; grid-template-columns:100px 1fr; gap:6px 10px; margin:4px 0}
+  .doc .kv > span:nth-child(odd){color:var(--phos-dim); font-size:10px;
+    letter-spacing:.3em; text-transform:uppercase; align-self:center}
+  .doc .kv > span:nth-child(even){color:var(--ink); font-family:'VT323'; font-size:16px}
+  .doc .note{
+    margin-top:14px; padding:10px 12px;
+    border:1px solid var(--amber-dim); background:#1b1206;
+    font-size:11px; color:#ffd56b; letter-spacing:.05em;
+  }
+  .doc .note b{color:var(--amber); letter-spacing:.2em}
+
+  .stage{position:relative; flex:1; overflow:hidden;
+    background:radial-gradient(ellipse 80% 60% at 50% 48%, #0f2318 0%, #07100b 70%), var(--panel)}
+  .stage .grid-bg{
+    position:absolute; inset:0;
+    background-image:linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:28px 28px;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 50%, black 40%, transparent 85%);
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%, black 40%, transparent 85%);
+    opacity:.8}
+  .stage svg.chip{position:absolute; inset:0; width:100%; height:100%}
+  .stage .readout{position:absolute; left:50%; transform:translateX(-50%); bottom:16px;
+    display:flex; gap:22px; padding:10px 18px;
+    border:1px solid var(--rule); background:rgba(7,16,11,.75); backdrop-filter:blur(2px);
+    font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--ink-dim)}
+  .stage .readout b{display:block; font-family:'VT323'; font-size:22px;
+    color:var(--phos); letter-spacing:.05em; text-shadow:0 0 10px rgba(77,242,138,.6);
+    min-width:7ch; text-align:left}
+  .stage .readout .addr b{color:var(--amber); text-shadow:0 0 10px rgba(255,176,0,.5)}
+  .stage .corner{position:absolute; font-size:9px; letter-spacing:.3em;
+    text-transform:uppercase; color:var(--phos-dim); padding:6px 10px}
+  .stage .tl{top:8px; left:8px} .stage .tr{top:8px; right:8px} .stage .bl{bottom:8px; left:8px}
+
+  .chip .body-ring{fill:#0a1912; stroke:var(--phos-dim); stroke-width:1.2}
+  .chip .body{fill:#0d1e16; stroke:var(--phos); stroke-width:1.4;
+    filter:drop-shadow(0 0 14px rgba(77,242,138,.15))}
+  .chip .pga-ring{fill:none; stroke:var(--phos-dim); stroke-width:.8; opacity:.6}
+  .chip .pga{fill:#1a2d22; stroke:var(--phos-dim); stroke-width:.8}
+  .chip .pga.active{fill:var(--phos); stroke:var(--phos); filter:drop-shadow(0 0 3px var(--phos))}
+  .chip .pga.addr{fill:var(--amber); stroke:var(--amber); filter:drop-shadow(0 0 3px var(--amber))}
+  .chip .mn{fill:var(--amber); font-family:'VT323'; font-size:52px; text-anchor:middle;
+    filter:drop-shadow(0 0 12px rgba(255,176,0,.6)); letter-spacing:.05em}
+  .chip .ophex{fill:var(--phos); font-family:'VT323'; font-size:22px; text-anchor:middle;
+    filter:drop-shadow(0 0 6px rgba(77,242,138,.5))}
+  .chip .title{fill:var(--ink-dim); font-family:'Major Mono Display'; font-size:10px;
+    text-anchor:middle; letter-spacing:.3em}
+  .chip .brand-mk{fill:var(--phos-dim); font-family:'Share Tech Mono';
+    font-size:8px; text-anchor:middle; letter-spacing:.25em}
+  .chip .bus{stroke:var(--phos-dim); stroke-width:1.2; fill:none}
+  .chip .bus-glow{stroke:var(--phos); stroke-width:2; fill:none;
+    stroke-dasharray:6 10; opacity:0; filter:drop-shadow(0 0 6px var(--phos))}
+  .chip .bus-glow.addr{stroke:var(--amber); filter:drop-shadow(0 0 6px var(--amber))}
+  .chip .bus-glow.active{opacity:1; animation:dashflow .7s linear forwards}
+  @keyframes dashflow{from{stroke-dashoffset:120; opacity:1} to{stroke-dashoffset:0; opacity:.2}}
+  .chip .bus-lbl{fill:var(--ink-dim); font-family:'Share Tech Mono';
+    font-size:9px; letter-spacing:.2em}
+
+  .right{overflow:auto}
+  .regs{padding:12px; display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .reg{position:relative; background:#081510; border:1px solid var(--rule); padding:5px 7px 6px}
+  .reg .lbl{font-size:9px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-dim)}
+  .reg .lbl.a{color:var(--phos)}
+  .reg .lbl.s{color:var(--cyan)}
+  .reg .val{font-family:'VT323', monospace; font-size:18px;
+    color:var(--phos); text-shadow:0 0 10px rgba(77,242,138,.55);
+    letter-spacing:.05em; line-height:1; margin-top:2px}
+  .reg .val.pc{color:var(--amber); text-shadow:0 0 8px rgba(255,176,0,.5)}
+  .reg .val.sp{color:var(--cyan); text-shadow:0 0 10px rgba(106,210,255,.45)}
+  .reg.flash::after{content:""; position:absolute; inset:-1px; border:1px solid var(--phos-hot);
+    box-shadow:0 0 18px rgba(77,242,138,.75), inset 0 0 18px rgba(77,242,138,.35);
+    animation:flashout .9s ease-out forwards; pointer-events:none}
+  @keyframes flashout{from{opacity:1} to{opacity:0}}
+
+  .cpsrbox{margin:0 12px 10px; border:1px solid var(--rule);
+    background:#081510; padding:10px 12px;
+    display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .cpsrbox .cell{display:flex; flex-direction:column}
+  .cpsrbox .l{font-size:9px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-dim)}
+  .cpsrbox .v{font-family:'VT323'; font-size:22px; color:var(--amber);
+    text-shadow:0 0 10px rgba(255,176,0,.5); letter-spacing:.05em}
+  .cpsrbox .v.phos{color:var(--phos); text-shadow:0 0 10px rgba(77,242,138,.5)}
+
+  .flags{margin:0 12px; border:1px solid var(--rule); background:#081510; padding:10px 12px}
+  .flags .hdr{font-size:9px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--ink-dim); margin-bottom:6px}
+  .flag-row{display:flex; justify-content:space-between; gap:4px}
+  .flag{flex:1; text-align:center; padding:6px 0 7px;
+    border:1px solid var(--rule); background:#061009;
+    font-family:'VT323'; font-size:20px;
+    color:var(--phos-dim); transition:.15s}
+  .flag .n{display:block; font-size:7px; letter-spacing:.25em;
+    font-family:'Share Tech Mono'; color:var(--ink-dim); margin-top:-2px}
+  .flag.on{color:#001609; background:var(--phos); text-shadow:none;
+    box-shadow:0 0 10px rgba(77,242,138,.6)}
+  .flag.on .n{color:#001609}
+  .flag.sys{background:#081510; color:var(--amber-dim)}
+  .flag.sys.on{background:var(--amber); color:#1a0c00; box-shadow:0 0 10px rgba(255,176,0,.5)}
+  .flag.sys.on .n{color:#1a0c00}
+
+  .mem{margin:12px; border:1px solid var(--rule); background:#061009}
+  .mem .hdr{display:flex; justify-content:space-between;
+    font-size:9px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--ink-dim); padding:6px 10px;
+    border-bottom:1px solid var(--rule); background:var(--panel-2)}
+  .mem .hdr b{color:var(--phos); letter-spacing:.1em}
+  .mem .rows{font-family:'VT323'; font-size:14px; line-height:1.35; padding:6px 0 10px}
+  .mem .row{display:grid; grid-template-columns:90px repeat(4, 1fr); padding:0 10px;
+    align-items:center; gap:4px}
+  .mem .row .adr{color:var(--amber); letter-spacing:.05em}
+  .mem .row .w{color:var(--ink); text-align:center}
+  .mem .row .w.pc{color:#001609; background:var(--amber); text-shadow:none}
+
+  footer{display:flex; align-items:center; gap:18px; padding:0 18px;
+    border-top:1px solid var(--rule); background:#060e09;
+    font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--ink-dim)}
+  footer b{color:var(--phos); font-family:'VT323'; font-size:14px; letter-spacing:.05em}
+
+  ::-webkit-scrollbar{width:8px; height:8px}
+  ::-webkit-scrollbar-track{background:#06100a}
+  ::-webkit-scrollbar-thumb{background:#1e3a28}
+  ::-webkit-scrollbar-thumb:hover{background:#2c5c3d}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">VISUAL<span class="dot"> · </span>ARM</div>
+    <div class="meter"><span class="status-dot"></span><span id="statusText">PREVIEW</span></div>
+    <div class="meter">PC <b id="pcLabel">00008000</b></div>
+    <div class="meter">OP <b id="opLabel">MOV</b></div>
+    <div class="meter phos">cycles <b id="cycLabel">0</b></div>
+    <div class="spacer"></div>
+    <div class="legend">◉ Acorn · ARM1 · 1985 · CMOS · PGA‑84</div>
+  </header>
+
+  <main>
+    <section class="left">
+      <div class="panel-head">
+        <span class="tag">01</span>
+        <span>REFERENCE · ARM</span>
+        <span class="ghost" style="margin-left:auto">ARCH</span>
+      </div>
+      <div class="doc">
+        <h3>ARCHITECTURE</h3>
+        <div class="kv">
+          <span>width</span><span>32‑bit · load/store · 3‑op RISC</span>
+          <span>regs</span><span>16× <span class="k">r0–r15</span> (user mode)</span>
+          <span>sp</span><span><span class="m">r13</span> · stack pointer (conv.)</span>
+          <span>lr</span><span><span class="m">r14</span> · link register</span>
+          <span>pc</span><span><span class="m">r15</span> · 26/32‑bit · pipeline + 8</span>
+          <span>cpsr</span><span>flags <span class="m">N Z C V</span> · <span class="k">I F</span> · mode</span>
+        </div>
+
+        <h3>DATA PROCESSING</h3>
+        <p><span class="k">MOV MVN</span>, <span class="k">ADD ADC SUB SBC RSB RSC</span>,
+           <span class="k">AND ORR EOR BIC</span>, <span class="k">CMP CMN TST TEQ</span>,
+           <span class="k">MUL MLA</span>.</p>
+
+        <h3>LOAD / STORE</h3>
+        <p><span class="k">LDR STR</span> (byte/halfword/word),
+           <span class="k">LDM STM</span> block transfer — <span class="m">IA/IB/DA/DB</span>.</p>
+
+        <h3>FLOW</h3>
+        <p><span class="k">B BL</span> (24‑bit offset, ±32 MB),
+           <span class="k">BX</span> (interworking),
+           <span class="k">SWI</span> supervisor call.</p>
+
+        <h3>CONDITIONS</h3>
+        <p>Every instruction is predicated. 4‑bit code →
+          <span class="m">EQ NE CS CC MI PL VS VC HI LS GE LT GT LE AL</span>.</p>
+
+        <h3>SHIFTER</h3>
+        <p>Second operand may be shifted inline: <span class="m">LSL LSR ASR ROR RRX</span>.</p>
+
+        <div class="note">
+          <b>SCAFFOLD</b><br>
+          Visual preview — register and bus activity below is a synthetic
+          animation. Decoder, emulator and stepper are the next things
+          to grow here (see README).
+        </div>
+      </div>
+    </section>
+
+    <section class="center">
+      <div class="panel-head">
+        <span class="tag">02</span>
+        <span>CPU · FETCH / DECODE / EXECUTE</span>
+        <span class="ghost" style="margin-left:auto" id="phaseLabel">— IDLE —</span>
+      </div>
+      <div class="stage" id="stage">
+        <div class="grid-bg"></div>
+        <div class="corner tl">BUS ANALYZER · CH.A · x1</div>
+        <div class="corner tr">TRIG ▶ PC Δ · AC</div>
+        <div class="corner bl">PHOSPHOR LAB · 0ARM</div>
+        <svg class="chip" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" id="chipSvg">
+          <g id="busLayer"></g>
+          <g id="chipBody"></g>
+          <g id="pgaLayer"></g>
+          <g id="labelLayer"></g>
+        </svg>
+        <div class="readout">
+          <div class="addr"><b id="roAddr">00008000</b>ADDRESS BUS</div>
+          <div><b id="roData">E1A00000</b>DATA BUS</div>
+          <div><b id="roInst">NOP</b>DECODED</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="panel-head">
+        <span class="tag">03</span>
+        <span>REGISTERS · CPSR · MEMORY</span>
+        <span class="ghost" style="margin-left:auto">LIVE</span>
+      </div>
+
+      <div class="regs" id="regs"></div>
+
+      <div class="cpsrbox">
+        <div class="cell"><span class="l">PC · r15</span><span class="v" id="rPC">00008000</span></div>
+        <div class="cell"><span class="l">CPSR</span><span class="v phos" id="rCPSR">600000D3</span></div>
+      </div>
+
+      <div class="flags">
+        <div class="hdr">CPSR · CONDITION CODES</div>
+        <div class="flag-row" id="flagRow">
+          <div class="flag" data-f="N">N<span class="n">NEG</span></div>
+          <div class="flag" data-f="Z">Z<span class="n">ZERO</span></div>
+          <div class="flag" data-f="C">C<span class="n">CARRY</span></div>
+          <div class="flag" data-f="V">V<span class="n">OVFL</span></div>
+          <div class="flag sys on" data-f="I">I<span class="n">IRQ</span></div>
+          <div class="flag sys on" data-f="F">F<span class="n">FIQ</span></div>
+          <div class="flag sys" data-f="T">T<span class="n">THMB</span></div>
+        </div>
+      </div>
+
+      <div class="mem">
+        <div class="hdr"><span>MEMORY · 4 GB</span><b id="memBase">@ 00008000</b></div>
+        <div class="rows" id="memRows"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>SYSTEM</span><b id="footSys">— preview —</b>
+    <span class="spacer" style="flex:1"></span>
+    <span>OUTPUT</span><b id="footOut">—</b>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   VISUAL ARM — phosphor-lab scaffold for ARM (ARM1 era).
+   PGA chip art + synthetic register/bus animation. No real
+   decoding yet — shape is here so the emulator can grow in.
+   ============================================================ */
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+const RNAMES = ['r0','r1','r2','r3','r4','r5','r6','r7',
+                'r8','r9','r10','r11','r12','sp','lr','pc'];
+const state = {
+  r: new Uint32Array(16),
+  cpsr: 0x600000D3, // N=1 Z=1 · IRQ+FIQ masked · mode SVC
+  cycles: 0,
+};
+state.r[13] = 0x00080000; // sp
+state.r[14] = 0x00000000; // lr
+state.r[15] = 0x00008000; // pc
+
+function hex(n, w){ return (n>>>0).toString(16).toUpperCase().padStart(w,'0'); }
+
+function buildRegs(){
+  const el = $('#regs');
+  el.innerHTML = '';
+  for (let i=0; i<16; i++){
+    const name = RNAMES[i];
+    const kind = (i === 15) ? 'pc' : (i === 13 ? 'sp' : '');
+    const lblCls = (i === 13 || i === 14) ? 's' : 'a';
+    const alt = (i === 13) ? ' · r13' : (i === 14) ? ' · r14' : (i === 15) ? ' · r15' : '';
+    el.insertAdjacentHTML('beforeend',
+      `<div class="reg" data-r="${i}">
+         <div class="lbl ${lblCls}">${name}${alt}</div>
+         <div class="val ${kind}" id="v${i}">${hex(state.r[i],8)}</div>
+       </div>`);
+  }
+}
+buildRegs();
+
+function setReg(i, v){
+  v = v >>> 0;
+  state.r[i] = v;
+  const el = document.getElementById('v'+i);
+  if (!el) return;
+  el.textContent = hex(v, 8);
+  const wrap = el.closest('.reg');
+  wrap.classList.remove('flash'); void wrap.offsetWidth; wrap.classList.add('flash');
+  if (i === 15) $('#rPC').textContent = hex(v, 8);
+}
+
+const FLAG_BIT = { N:31, Z:30, C:29, V:28, I:7, F:6, T:5 };
+function fget(f){ return (state.cpsr >>> FLAG_BIT[f]) & 1; }
+function fset(f, on){
+  if (on) state.cpsr = (state.cpsr | (1 << FLAG_BIT[f])) >>> 0;
+  else    state.cpsr = (state.cpsr & ~(1 << FLAG_BIT[f])) >>> 0;
+  $(`.flag[data-f="${f}"]`).classList.toggle('on', !!on);
+  $('#rCPSR').textContent = hex(state.cpsr, 8);
+}
+
+/* ─── chip (PGA-84) ─── */
+const CHIP = { bodyX:240, bodyY:80, bodyW:520, bodyH:460 };
+
+function buildChip(){
+  const body = $('#chipBody'), pga = $('#pgaLayer'),
+        labels = $('#labelLayer'), bus = $('#busLayer');
+  body.innerHTML = pga.innerHTML = labels.innerHTML = bus.innerHTML = '';
+
+  // outer rings + body
+  body.insertAdjacentHTML('beforeend',
+    `<rect class="body-ring" x="${CHIP.bodyX-14}" y="${CHIP.bodyY-14}"
+       width="${CHIP.bodyW+28}" height="${CHIP.bodyH+28}" rx="6"/>
+     <rect class="body" x="${CHIP.bodyX}" y="${CHIP.bodyY}"
+       width="${CHIP.bodyW}" height="${CHIP.bodyH}" rx="4"/>`);
+
+  // corner pin-1 mark
+  body.insertAdjacentHTML('beforeend',
+    `<circle cx="${CHIP.bodyX + 18}" cy="${CHIP.bodyY + 18}" r="4"
+       fill="#061009" stroke="var(--amber)" stroke-width="1.2"/>`);
+
+  // Pin-grid array: pins around the edge in two concentric rings
+  // Outer ring (padding = 24), inner ring (padding = 40), ~21 per side outer, ~19 inner
+  const pinR = 4;
+  const makePGA = (pad, countPerSide, ringName) => {
+    const x0 = CHIP.bodyX + pad, x1 = CHIP.bodyX + CHIP.bodyW - pad;
+    const y0 = CHIP.bodyY + pad, y1 = CHIP.bodyY + CHIP.bodyH - pad;
+    pga.insertAdjacentHTML('beforeend',
+      `<rect class="pga-ring" x="${x0-2}" y="${y0-2}"
+         width="${x1-x0+4}" height="${y1-y0+4}" rx="3"/>`);
+    for (let i=0; i<countPerSide; i++){
+      const t = i / (countPerSide - 1);
+      // top
+      pga.insertAdjacentHTML('beforeend',
+        `<circle class="pga" data-ring="${ringName}" r="${pinR}"
+           cx="${x0 + t*(x1-x0)}" cy="${y0}"/>`);
+      // bottom
+      pga.insertAdjacentHTML('beforeend',
+        `<circle class="pga" data-ring="${ringName}" r="${pinR}"
+           cx="${x0 + t*(x1-x0)}" cy="${y1}"/>`);
+      // left (skip corners to avoid duplicates)
+      if (i > 0 && i < countPerSide-1){
+        pga.insertAdjacentHTML('beforeend',
+          `<circle class="pga" data-ring="${ringName}" r="${pinR}"
+             cx="${x0}" cy="${y0 + t*(y1-y0)}"/>`);
+        pga.insertAdjacentHTML('beforeend',
+          `<circle class="pga" data-ring="${ringName}" r="${pinR}"
+             cx="${x1}" cy="${y0 + t*(y1-y0)}"/>`);
+      }
+    }
+  };
+  makePGA(24, 12, 'outer');
+  makePGA(44, 10, 'inner');
+
+  labels.insertAdjacentHTML('beforeend',
+    `<text class="title" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + 86}">ACORN · ARM1 · CMOS</text>
+     <text class="mn" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH/2 + 10}" id="chipMn">MOV</text>
+     <text class="ophex" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH/2 + 46}" id="chipOp">0xE1A00000</text>
+     <text class="brand-mk" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH - 60}">© 1985 · 32‑BIT RISC · PGA‑84</text>`);
+
+  bus.insertAdjacentHTML('beforeend',
+    `<path class="bus" d="M 50 120 L ${CHIP.bodyX-22} 120 L ${CHIP.bodyX-22} ${CHIP.bodyY+30} L ${CHIP.bodyX-14} ${CHIP.bodyY+30}"/>
+     <path class="bus-glow addr" id="busAddr"
+       d="M 50 120 L ${CHIP.bodyX-22} 120 L ${CHIP.bodyX-22} ${CHIP.bodyY+30} L ${CHIP.bodyX-14} ${CHIP.bodyY+30}"/>
+     <path class="bus" d="M 950 500 L ${CHIP.bodyX + CHIP.bodyW + 22} 500 L ${CHIP.bodyX + CHIP.bodyW + 22} ${CHIP.bodyY + CHIP.bodyH - 30} L ${CHIP.bodyX + CHIP.bodyW + 14} ${CHIP.bodyY + CHIP.bodyH - 30}"/>
+     <path class="bus-glow" id="busData"
+       d="M 950 500 L ${CHIP.bodyX + CHIP.bodyW + 22} 500 L ${CHIP.bodyX + CHIP.bodyW + 22} ${CHIP.bodyY + CHIP.bodyH - 30} L ${CHIP.bodyX + CHIP.bodyW + 14} ${CHIP.bodyY + CHIP.bodyH - 30}"/>
+     <text class="bus-lbl" x="60" y="110">ADDRESS · A0–A25</text>
+     <text class="bus-lbl" x="810" y="490">DATA · D0–D31</text>`);
+}
+buildChip();
+
+function pulse(id){
+  const el = document.getElementById(id);
+  el.classList.remove('active'); void el.getBoundingClientRect(); el.classList.add('active');
+}
+function pulsePGA(count, cls){
+  const pads = $$('#pgaLayer .pga');
+  const pick = new Set();
+  while (pick.size < Math.min(count, pads.length)) pick.add((Math.random()*pads.length)|0);
+  pick.forEach(i => {
+    const p = pads[i];
+    p.classList.add(cls);
+    setTimeout(() => p.classList.remove(cls), 480);
+  });
+}
+
+/* ─── synthetic trace ─── */
+// ARM1-era data processing instructions, shown as hex encodings
+const OPS = [
+  { mn:'MOV',  hex:0xE1A00001, reg:0,  phase:'MOV r0, r1' },
+  { mn:'ADD',  hex:0xE0820003, reg:0,  phase:'ADD r0, r2, r3' },
+  { mn:'SUB',  hex:0xE2411001, reg:1,  phase:'SUB r1, r1, #1' },
+  { mn:'CMP',  hex:0xE3500000, reg:null, phase:'CMP r0, #0' },
+  { mn:'B',    hex:0xEAFFFFFE, reg:15, phase:'B label' },
+  { mn:'BL',   hex:0xEB000010, reg:14, phase:'BL func' },
+  { mn:'LDR',  hex:0xE5912000, reg:2,  phase:'LDR r2, [r1]' },
+  { mn:'STR',  hex:0xE5832000, reg:null, phase:'STR r2, [r3]' },
+  { mn:'AND',  hex:0xE0040005, reg:0,  phase:'AND r0, r4, r5' },
+  { mn:'ORR',  hex:0xE1800001, reg:0,  phase:'ORR r0, r0, r1' },
+  { mn:'EOR',  hex:0xE0200001, reg:0,  phase:'EOR r0, r0, r1' },
+  { mn:'MUL',  hex:0xE0000291, reg:0,  phase:'MUL r0, r1, r2' },
+  { mn:'LDM',  hex:0xE8BD4030, reg:13, phase:'LDMIA sp!, {..}' },
+  { mn:'STM',  hex:0xE92D4030, reg:13, phase:'STMDB sp!, {..}' },
+  { mn:'SWI',  hex:0xEF000011, reg:null, phase:'SWI #11 · exit' },
+  { mn:'NOP',  hex:0xE1A00000, reg:null, phase:'MOV r0, r0' },
+];
+let step = 0;
+function tick(){
+  const op = OPS[step++ % OPS.length];
+  $('#chipMn').textContent = op.mn;
+  $('#chipOp').textContent = '0x'+op.hex.toString(16).toUpperCase().padStart(8,'0');
+  $('#opLabel').textContent = op.mn;
+  $('#phaseLabel').textContent = '— ' + op.phase + ' —';
+  $('#roInst').textContent = op.mn;
+  $('#roAddr').textContent = hex(state.r[15], 8);
+  $('#roData').textContent = op.hex.toString(16).toUpperCase().padStart(8,'0');
+
+  pulse('busAddr'); pulsePGA(8, 'addr');
+  setTimeout(() => { pulse('busData'); pulsePGA(10, 'active'); }, 320);
+
+  state.cycles += 1 + ((Math.random()*3)|0);
+  $('#cycLabel').textContent = state.cycles;
+  state.r[15] = (state.r[15] + 4) >>> 0;
+  $('#pcLabel').textContent = hex(state.r[15], 8);
+  $('#rPC').textContent = hex(state.r[15], 8);
+
+  if (op.reg !== null && op.reg !== undefined){
+    setReg(op.reg, (state.r[op.reg] + ((Math.random()*0x10000)|0)) >>> 0);
+  }
+
+  ['N','Z','C','V'].forEach(f => {
+    if (Math.random() < 0.3) fset(f, Math.random() < 0.5);
+  });
+
+  refreshMem();
+}
+
+/* ─── memory view (words) ─── */
+const memRows = $('#memRows');
+function refreshMem(){
+  const base = state.r[15] & ~0x0F;
+  $('#memBase').textContent = '@ ' + hex(base, 8);
+  let out = '';
+  for (let r=0; r<6; r++){
+    const rowAddr = (base + r*16) >>> 0;
+    let cells = `<div class="adr">${hex(rowAddr,8)}</div>`;
+    for (let c=0; c<4; c++){
+      const a = (rowAddr + c*4) >>> 0;
+      // deterministic pseudo-content
+      const w = (((a * 2654435761) >>> 0) ^ 0xDEADBEEF) >>> 0;
+      const isPC = (a === state.r[15]);
+      cells += `<div class="w ${isPC?'pc':''}">${hex(w,8)}</div>`;
+    }
+    out += `<div class="row">${cells}</div>`;
+  }
+  memRows.innerHTML = out;
+}
+refreshMem();
+
+setInterval(tick, 900);
+</script>
+</body>
+</html>
