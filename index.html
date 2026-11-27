@@ -50,11 +50,9 @@
     content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
     background:linear-gradient(90deg, transparent, var(--phos) 50%, transparent); opacity:.6;
   }
-  .brand{
-    font-family:'Major Mono Display', monospace;
+  .brand{font-family:'Major Mono Display', monospace;
     color:var(--phos); text-shadow:0 0 12px rgba(77,242,138,.55);
-    font-size:18px; letter-spacing:.18em;
-  }
+    font-size:18px; letter-spacing:.18em}
   .brand .dot{color:var(--amber); text-shadow:0 0 10px rgba(255,176,0,.6)}
   .meter{display:flex; align-items:baseline; gap:8px; color:var(--ink-dim);
     font-size:11px; text-transform:uppercase; letter-spacing:.2em}
@@ -65,51 +63,76 @@
   .status-dot{width:8px; height:8px; border-radius:50%;
     background:var(--phos); box-shadow:0 0 10px var(--phos);
     animation:breathe 1.6s ease-in-out infinite}
+  .status-dot.idle{background:var(--amber); box-shadow:0 0 10px var(--amber); animation:none}
+  .status-dot.halt{background:var(--red); box-shadow:0 0 10px var(--red); animation:none}
   @keyframes breathe{50%{opacity:.4}}
   .spacer{flex:1}
   .legend{font-size:10px; letter-spacing:.3em; color:var(--ink-dim); text-transform:uppercase}
 
-  main{display:grid; grid-template-columns:360px 1fr 360px; gap:1px;
+  main{display:grid; grid-template-columns:400px 1fr 360px; gap:1px;
     background:var(--rule); min-height:0}
   main > section{background:var(--panel); display:flex; flex-direction:column; min-height:0; position:relative}
-  .panel-head{
-    display:flex; align-items:center; gap:10px; padding:10px 14px;
+  .panel-head{display:flex; align-items:center; gap:10px; padding:10px 14px;
     border-bottom:1px solid var(--rule);
     background:linear-gradient(180deg, #0d1a13 0%, #0a1510 100%);
     text-transform:uppercase; letter-spacing:.3em;
-    font-size:10px; color:var(--phos);
-  }
-  .panel-head .tag{
-    font-family:'VT323', monospace;
+    font-size:10px; color:var(--phos)}
+  .panel-head .tag{font-family:'VT323', monospace;
     background:var(--phos); color:#001609;
-    padding:1px 6px; letter-spacing:.1em; font-size:13px; text-shadow:none;
-  }
+    padding:1px 6px; letter-spacing:.1em; font-size:13px; text-shadow:none}
   .panel-head .ghost{color:var(--ink-dim); letter-spacing:.2em}
 
-  .left{overflow:auto}
-  .doc{padding:16px 18px; line-height:1.55}
-  .doc h3{font-family:'Major Mono Display', monospace; color:var(--phos);
-    font-size:12px; letter-spacing:.3em; margin:18px 0 10px;
-    text-shadow:0 0 8px rgba(77,242,138,.4)}
-  .doc h3:first-child{margin-top:0}
-  .doc p{color:var(--ink-dim); margin:6px 0}
-  .doc .k{color:var(--amber); font-family:'VT323'; font-size:16px; letter-spacing:.05em}
-  .doc .m{color:var(--phos); font-family:'VT323'; font-size:16px}
-  .doc .kv{display:grid; grid-template-columns:100px 1fr; gap:6px 10px; margin:4px 0}
-  .doc .kv > span:nth-child(odd){color:var(--phos-dim); font-size:10px;
-    letter-spacing:.3em; text-transform:uppercase; align-self:center}
-  .doc .kv > span:nth-child(even){color:var(--ink); font-family:'VT323'; font-size:16px}
-  .doc .note{
-    margin-top:14px; padding:10px 12px;
-    border:1px solid var(--amber-dim); background:#1b1206;
-    font-size:11px; color:#ffd56b; letter-spacing:.05em;
-  }
-  .doc .note b{color:var(--amber); letter-spacing:.2em}
+  /* LEFT · source */
+  .code-wrap{flex:1; display:flex; flex-direction:column; min-height:0}
+  .sample-bar{display:flex; gap:6px; padding:8px 10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); background:var(--panel-2)}
+  .sample-bar button{font:inherit; font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+    background:transparent; border:1px solid var(--rule); color:var(--ink-dim);
+    padding:4px 8px; cursor:pointer; transition:.15s}
+  .sample-bar button:hover{color:var(--phos); border-color:var(--phos)}
+  .editor{flex:1; min-height:0; display:grid; grid-template-columns:44px 1fr;
+    font-family:'Share Tech Mono', monospace; font-size:13.5px; overflow:auto;
+    background:linear-gradient(90deg, #0a1812 0 44px, transparent 44px)}
+  .gutter{color:var(--phos-dim); text-align:right; padding:10px 8px 10px 0;
+    user-select:none; border-right:1px solid var(--rule)}
+  .gutter div{height:1.55em; line-height:1.55; font-family:'VT323', monospace; font-size:16px}
+  .gutter div.active{color:#001609; background:var(--amber); text-shadow:none;
+    box-shadow:inset 4px 0 0 var(--amber)}
+  .code{padding:10px 12px; white-space:pre; color:var(--ink); outline:none;
+    tab-size:4; position:relative; min-height:100%}
+  .code .ln{display:block; height:1.55em; line-height:1.55; padding-left:4px;
+    border-left:3px solid transparent}
+  .code .ln.active{background:linear-gradient(90deg, rgba(255,176,0,.18), transparent 70%);
+    border-left-color:var(--amber);
+    color:var(--phos-hot); text-shadow:0 0 8px rgba(77,242,138,.4)}
+  .tok-mn{color:var(--amber)} .tok-reg{color:var(--phos); font-weight:bold}
+  .tok-num{color:var(--cyan)} .tok-str{color:#ffd180}
+  .tok-lbl{color:#ff93c8} .tok-dir{color:#ffd180; text-transform:uppercase}
+  .tok-com{color:var(--ink-dim); font-style:italic}
+  .controls{display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--rule); border-top:1px solid var(--rule)}
+  .controls button{font:inherit; font-size:10px; letter-spacing:.3em; text-transform:uppercase;
+    background:var(--panel-2); color:var(--ink); border:0; padding:12px 6px;
+    cursor:pointer; position:relative; transition:.15s}
+  .controls button:hover{color:var(--phos); background:#15271b}
+  .controls button[data-k="asm"]{color:var(--amber)}
+  .controls button[data-k="asm"]:hover{background:#231806; color:#ffd56b}
+  .controls button[data-k="run"]{color:var(--phos)}
+  .controls button[data-k="stop"]{color:var(--red)}
+  .speed{display:flex; align-items:center; gap:10px; padding:10px 14px;
+    background:var(--panel-2); border-top:1px solid var(--rule);
+    font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--ink-dim)}
+  .speed input[type=range]{flex:1; -webkit-appearance:none; appearance:none; background:transparent}
+  .speed input[type=range]::-webkit-slider-runnable-track{height:2px; background:var(--rule)}
+  .speed input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; appearance:none;
+    width:12px; height:12px; margin-top:-5px;
+    background:var(--amber); border-radius:50%; box-shadow:0 0 10px var(--amber)}
+  .speed .sv{color:var(--amber); font-family:'VT323'; font-size:16px}
 
+  /* CENTER · chip */
   .stage{position:relative; flex:1; overflow:hidden;
     background:radial-gradient(ellipse 80% 60% at 50% 48%, #0f2318 0%, #07100b 70%), var(--panel)}
-  .stage .grid-bg{
-    position:absolute; inset:0;
+  .stage .grid-bg{position:absolute; inset:0;
     background-image:linear-gradient(var(--grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size:28px 28px;
@@ -123,7 +146,7 @@
     font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--ink-dim)}
   .stage .readout b{display:block; font-family:'VT323'; font-size:22px;
     color:var(--phos); letter-spacing:.05em; text-shadow:0 0 10px rgba(77,242,138,.6);
-    min-width:7ch; text-align:left}
+    min-width:9ch; text-align:left}
   .stage .readout .addr b{color:var(--amber); text-shadow:0 0 10px rgba(255,176,0,.5)}
   .stage .corner{position:absolute; font-size:9px; letter-spacing:.3em;
     text-transform:uppercase; color:var(--phos-dim); padding:6px 10px}
@@ -133,7 +156,7 @@
   .chip .body{fill:#0d1e16; stroke:var(--phos); stroke-width:1.4;
     filter:drop-shadow(0 0 14px rgba(77,242,138,.15))}
   .chip .pga-ring{fill:none; stroke:var(--phos-dim); stroke-width:.8; opacity:.6}
-  .chip .pga{fill:#1a2d22; stroke:var(--phos-dim); stroke-width:.8}
+  .chip .pga{fill:#1a2d22; stroke:var(--phos-dim); stroke-width:.8; transition:.1s}
   .chip .pga.active{fill:var(--phos); stroke:var(--phos); filter:drop-shadow(0 0 3px var(--phos))}
   .chip .pga.addr{fill:var(--amber); stroke:var(--amber); filter:drop-shadow(0 0 3px var(--amber))}
   .chip .mn{fill:var(--amber); font-family:'VT323'; font-size:52px; text-anchor:middle;
@@ -153,12 +176,12 @@
   .chip .bus-lbl{fill:var(--ink-dim); font-family:'Share Tech Mono';
     font-size:9px; letter-spacing:.2em}
 
+  /* RIGHT · registers */
   .right{overflow:auto}
   .regs{padding:12px; display:grid; grid-template-columns:1fr 1fr; gap:6px}
   .reg{position:relative; background:#081510; border:1px solid var(--rule); padding:5px 7px 6px}
   .reg .lbl{font-size:9px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-dim)}
-  .reg .lbl.a{color:var(--phos)}
-  .reg .lbl.s{color:var(--cyan)}
+  .reg .lbl.a{color:var(--phos)} .reg .lbl.s{color:var(--cyan)}
   .reg .val{font-family:'VT323', monospace; font-size:18px;
     color:var(--phos); text-shadow:0 0 10px rgba(77,242,138,.55);
     letter-spacing:.05em; line-height:1; margin-top:2px}
@@ -207,11 +230,15 @@
   .mem .row .adr{color:var(--amber); letter-spacing:.05em}
   .mem .row .w{color:var(--ink); text-align:center}
   .mem .row .w.pc{color:#001609; background:var(--amber); text-shadow:none}
+  .mem .row .w.sp{color:var(--cyan)}
 
   footer{display:flex; align-items:center; gap:18px; padding:0 18px;
     border-top:1px solid var(--rule); background:#060e09;
     font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--ink-dim)}
   footer b{color:var(--phos); font-family:'VT323'; font-size:14px; letter-spacing:.05em}
+  footer .err{color:var(--red)}
+  footer .out{color:var(--phos-hot); font-family:'VT323'; font-size:16px;
+    white-space:pre; letter-spacing:.05em}
 
   ::-webkit-scrollbar{width:8px; height:8px}
   ::-webkit-scrollbar-track{background:#06100a}
@@ -221,12 +248,11 @@
 </head>
 <body>
 <div class="app">
-
   <header class="top">
     <div class="brand">VISUAL<span class="dot"> · </span>ARM</div>
-    <div class="meter"><span class="status-dot"></span><span id="statusText">PREVIEW</span></div>
+    <div class="meter"><span class="status-dot idle" id="statusDot"></span><span id="statusText">IDLE</span></div>
     <div class="meter">PC <b id="pcLabel">00008000</b></div>
-    <div class="meter">OP <b id="opLabel">MOV</b></div>
+    <div class="meter">OP <b id="opLabel">--</b></div>
     <div class="meter phos">cycles <b id="cycLabel">0</b></div>
     <div class="spacer"></div>
     <div class="legend">◉ Acorn · ARM1 · 1985 · CMOS · PGA‑84</div>
@@ -236,47 +262,32 @@
     <section class="left">
       <div class="panel-head">
         <span class="tag">01</span>
-        <span>REFERENCE · ARM</span>
-        <span class="ghost" style="margin-left:auto">ARCH</span>
+        <span>SOURCE · ARM ASM</span>
+        <span class="ghost" style="margin-left:auto" id="asmStatus">READY</span>
       </div>
-      <div class="doc">
-        <h3>ARCHITECTURE</h3>
-        <div class="kv">
-          <span>width</span><span>32‑bit · load/store · 3‑op RISC</span>
-          <span>regs</span><span>16× <span class="k">r0–r15</span> (user mode)</span>
-          <span>sp</span><span><span class="m">r13</span> · stack pointer (conv.)</span>
-          <span>lr</span><span><span class="m">r14</span> · link register</span>
-          <span>pc</span><span><span class="m">r15</span> · 26/32‑bit · pipeline + 8</span>
-          <span>cpsr</span><span>flags <span class="m">N Z C V</span> · <span class="k">I F</span> · mode</span>
+      <div class="sample-bar">
+        <button data-sample="hello">HELLO WORLD</button>
+        <button data-sample="sum">SUM 1..10</button>
+        <button data-sample="fib">FIBONACCI</button>
+        <button data-sample="mul">MUL BY ADD</button>
+        <button data-sample="count">COUNTDOWN</button>
+      </div>
+      <div class="code-wrap">
+        <div class="editor" id="editor">
+          <div class="gutter" id="gutter"></div>
+          <div class="code" id="code" contenteditable="plaintext-only" spellcheck="false"></div>
         </div>
-
-        <h3>DATA PROCESSING</h3>
-        <p><span class="k">MOV MVN</span>, <span class="k">ADD ADC SUB SBC RSB RSC</span>,
-           <span class="k">AND ORR EOR BIC</span>, <span class="k">CMP CMN TST TEQ</span>,
-           <span class="k">MUL MLA</span>.</p>
-
-        <h3>LOAD / STORE</h3>
-        <p><span class="k">LDR STR</span> (byte/halfword/word),
-           <span class="k">LDM STM</span> block transfer — <span class="m">IA/IB/DA/DB</span>.</p>
-
-        <h3>FLOW</h3>
-        <p><span class="k">B BL</span> (24‑bit offset, ±32 MB),
-           <span class="k">BX</span> (interworking),
-           <span class="k">SWI</span> supervisor call.</p>
-
-        <h3>CONDITIONS</h3>
-        <p>Every instruction is predicated. 4‑bit code →
-          <span class="m">EQ NE CS CC MI PL VS VC HI LS GE LT GT LE AL</span>.</p>
-
-        <h3>SHIFTER</h3>
-        <p>Second operand may be shifted inline: <span class="m">LSL LSR ASR ROR RRX</span>.</p>
-
-        <div class="note">
-          <b>SCAFFOLD</b><br>
-          Visual preview — register and bus activity below is a synthetic
-          animation. Decoder, emulator and stepper are the next things
-          to grow here (see README).
-        </div>
+      </div>
+      <div class="controls">
+        <button data-k="asm" id="btnAsm">Assemble</button>
+        <button data-k="step" id="btnStep">Step</button>
+        <button data-k="run" id="btnRun">Run</button>
+        <button data-k="stop" id="btnReset">Reset</button>
+      </div>
+      <div class="speed">
+        <span>Clock</span>
+        <input type="range" id="speed" min="0" max="100" value="55">
+        <span class="sv" id="speedV">8 Hz</span>
       </div>
     </section>
 
@@ -311,14 +322,11 @@
         <span>REGISTERS · CPSR · MEMORY</span>
         <span class="ghost" style="margin-left:auto">LIVE</span>
       </div>
-
       <div class="regs" id="regs"></div>
-
       <div class="cpsrbox">
         <div class="cell"><span class="l">PC · r15</span><span class="v" id="rPC">00008000</span></div>
         <div class="cell"><span class="l">CPSR</span><span class="v phos" id="rCPSR">600000D3</span></div>
       </div>
-
       <div class="flags">
         <div class="hdr">CPSR · CONDITION CODES</div>
         <div class="flag-row" id="flagRow">
@@ -331,137 +339,970 @@
           <div class="flag sys" data-f="T">T<span class="n">THMB</span></div>
         </div>
       </div>
-
       <div class="mem">
-        <div class="hdr"><span>MEMORY · 4 GB</span><b id="memBase">@ 00008000</b></div>
+        <div class="hdr"><span>MEMORY · 64 K</span><b id="memBase">@ 00008000</b></div>
         <div class="rows" id="memRows"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>SYSTEM</span><b id="footSys">— preview —</b>
+    <span>SYSTEM</span><b id="footSys">— ready —</b>
     <span class="spacer" style="flex:1"></span>
-    <span>OUTPUT</span><b id="footOut">—</b>
+    <span class="err" id="footErr"></span>
+    <span>OUTPUT</span><b class="out" id="footOut">—</b>
   </footer>
 </div>
 
 <script>
 /* ============================================================
-   VISUAL ARM — phosphor-lab scaffold for ARM (ARM1 era).
-   PGA chip art + synthetic register/bus animation. No real
-   decoding yet — shape is here so the emulator can grow in.
+   VISUAL ARM — subset ARMv4-style emulator.
+   16 regs + CPSR(NZCV), fixed 32-bit instructions, conditional
+   execution, barrel shifter (imm shift), MUL/MLA, LDR/STR word
+   and byte with pre/post indexing + writeback, LDM/STM, B/BL,
+   SWI. Simple two-pass assembler with literal pool.
+   Address space 64 KB, program loads at 0x8000.
    ============================================================ */
 
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const hex = (n, w) => (n>>>0).toString(16).toUpperCase().padStart(w,'0');
+const sex = (v, bits) => (v & (1 << (bits-1))) ? v - (1 << bits) : v;
 
-const RNAMES = ['r0','r1','r2','r3','r4','r5','r6','r7',
-                'r8','r9','r10','r11','r12','sp','lr','pc'];
-const state = {
+/* ─── samples ─── */
+const SAMPLES = {
+hello:`@ Hello, world — SWI 2 prints null-terminated string at r0
+    .org 0x8000
+
+    ldr   r0, =msg          @ load string address from literal pool
+    swi   #2                @ print string
+    mov   r0, #0
+    swi   #0                @ exit
+
+msg:
+    .asciz "HELLO, WORLD!\\n"
+`,
+sum:`@ sum 1..10  →  r0
+    .org 0x8000
+
+    mov   r0, #0            @ accumulator
+    mov   r1, #10           @ counter
+loop:
+    add   r0, r0, r1
+    subs  r1, r1, #1
+    bne   loop
+
+    swi   #0                @ exit (r0 = 55)
+`,
+fib:`@ first 10 fibonacci numbers  →  r0
+    .org 0x8000
+
+    mov   r2, #10           @ counter
+    mov   r0, #0            @ a
+    mov   r1, #1            @ b
+loop:
+    mov   r3, r0
+    add   r0, r0, r1
+    mov   r1, r3
+    subs  r2, r2, #1
+    bne   loop
+
+    swi   #0                @ r0 = fib(10) = 55
+`,
+mul:`@ 7 * 6 via repeated addition  →  r0
+    .org 0x8000
+
+    mov   r0, #0
+    mov   r1, #7            @ multiplicand
+    mov   r2, #6            @ counter
+loop:
+    add   r0, r0, r1
+    subs  r2, r2, #1
+    bne   loop
+
+    swi   #0                @ r0 = 42
+`,
+count:`@ countdown — SWI 1 prints char in r0
+    .org 0x8000
+
+    mov   r4, #9            @ digit
+    mov   r5, #'0'          @ '0' = 0x30
+loop:
+    add   r0, r4, r5        @ r0 = r4 + '0'
+    swi   #1                @ print digit
+    mov   r0, #' '
+    swi   #1                @ print space
+    subs  r4, r4, #1
+    bge   loop
+    mov   r0, #10
+    swi   #1                @ newline
+    mov   r0, #0
+    swi   #0
+`};
+
+/* ─── CPU state ─── */
+const cpu = {
   r: new Uint32Array(16),
-  cpsr: 0x600000D3, // N=1 Z=1 · IRQ+FIQ masked · mode SVC
+  cpsr: 0x600000D3, // IRQ/FIQ masked, SVC mode (default)
+  mem: new Uint8Array(0x10000),
+  halted: false,
   cycles: 0,
 };
-state.r[13] = 0x00080000; // sp
-state.r[14] = 0x00000000; // lr
-state.r[15] = 0x00008000; // pc
-
-function hex(n, w){ return (n>>>0).toString(16).toUpperCase().padStart(w,'0'); }
-
-function buildRegs(){
-  const el = $('#regs');
-  el.innerHTML = '';
-  for (let i=0; i<16; i++){
-    const name = RNAMES[i];
-    const kind = (i === 15) ? 'pc' : (i === 13 ? 'sp' : '');
-    const lblCls = (i === 13 || i === 14) ? 's' : 'a';
-    const alt = (i === 13) ? ' · r13' : (i === 14) ? ' · r14' : (i === 15) ? ' · r15' : '';
-    el.insertAdjacentHTML('beforeend',
-      `<div class="reg" data-r="${i}">
-         <div class="lbl ${lblCls}">${name}${alt}</div>
-         <div class="val ${kind}" id="v${i}">${hex(state.r[i],8)}</div>
-       </div>`);
-  }
-}
-buildRegs();
-
-function setReg(i, v){
-  v = v >>> 0;
-  state.r[i] = v;
-  const el = document.getElementById('v'+i);
-  if (!el) return;
-  el.textContent = hex(v, 8);
-  const wrap = el.closest('.reg');
-  wrap.classList.remove('flash'); void wrap.offsetWidth; wrap.classList.add('flash');
-  if (i === 15) $('#rPC').textContent = hex(v, 8);
-}
 
 const FLAG_BIT = { N:31, Z:30, C:29, V:28, I:7, F:6, T:5 };
-function fget(f){ return (state.cpsr >>> FLAG_BIT[f]) & 1; }
+function fget(f){ return (cpu.cpsr >>> FLAG_BIT[f]) & 1; }
 function fset(f, on){
-  if (on) state.cpsr = (state.cpsr | (1 << FLAG_BIT[f])) >>> 0;
-  else    state.cpsr = (state.cpsr & ~(1 << FLAG_BIT[f])) >>> 0;
-  $(`.flag[data-f="${f}"]`).classList.toggle('on', !!on);
-  $('#rCPSR').textContent = hex(state.cpsr, 8);
+  if (on) cpu.cpsr = (cpu.cpsr | (1 << FLAG_BIT[f])) >>> 0;
+  else    cpu.cpsr = (cpu.cpsr & ~(1 << FLAG_BIT[f])) >>> 0;
 }
 
-/* ─── chip (PGA-84) ─── */
-const CHIP = { bodyX:240, bodyY:80, bodyW:520, bodyH:460 };
+/* operand reads of r15 get pc+8 semantics; writes land directly */
+function getReg(i, pcBase){ return (i === 15) ? ((pcBase + 8) >>> 0) : cpu.r[i]; }
+function setReg(i, v, pcWritten){
+  v = v >>> 0;
+  cpu.r[i] = v;
+  if (i === 15) pcWritten.v = true;
+}
 
+function memRd8(a){ return cpu.mem[a & 0xFFFF]; }
+function memWr8(a, v){ cpu.mem[a & 0xFFFF] = v & 0xFF; }
+function memRd32(a){
+  a &= 0xFFFC; // word-aligned
+  return (cpu.mem[a] | (cpu.mem[a+1] << 8) | (cpu.mem[a+2] << 16) | (cpu.mem[a+3] << 24)) >>> 0;
+}
+function memWr32(a, v){
+  a &= 0xFFFC;
+  cpu.mem[a]   = v & 0xFF;
+  cpu.mem[a+1] = (v >>> 8) & 0xFF;
+  cpu.mem[a+2] = (v >>> 16) & 0xFF;
+  cpu.mem[a+3] = (v >>> 24) & 0xFF;
+}
+
+/* ─── condition codes ─── */
+function condPasses(cond){
+  const N=fget('N'), Z=fget('Z'), C=fget('C'), V=fget('V');
+  switch(cond){
+    case 0x0: return Z===1;
+    case 0x1: return Z===0;
+    case 0x2: return C===1;
+    case 0x3: return C===0;
+    case 0x4: return N===1;
+    case 0x5: return N===0;
+    case 0x6: return V===1;
+    case 0x7: return V===0;
+    case 0x8: return C===1 && Z===0;
+    case 0x9: return C===0 || Z===1;
+    case 0xA: return N===V;
+    case 0xB: return N!==V;
+    case 0xC: return Z===0 && N===V;
+    case 0xD: return Z===1 || N!==V;
+    case 0xE: return true;
+    case 0xF: return false;
+  }
+  return false;
+}
+
+/* ─── barrel shifter (immediate shift amount) ─── */
+function shiftImm(val, type, amount){
+  // returns { val, carry } ; carry is shifter-carry-out for logical ops
+  val = val >>> 0;
+  if (amount === 0){
+    // special forms
+    if (type === 0) return { val, carry: fget('C') };            // LSL #0: no shift
+    if (type === 1) return { val: 0, carry: (val >>> 31) & 1 };  // LSR #0 = LSR #32
+    if (type === 2){                                             // ASR #0 = ASR #32
+      const sign = (val >>> 31) & 1;
+      return { val: sign ? 0xFFFFFFFF : 0, carry: sign };
+    }
+    if (type === 3){                                             // ROR #0 = RRX
+      const cin = fget('C');
+      const carry = val & 1;
+      return { val: ((val >>> 1) | (cin << 31)) >>> 0, carry };
+    }
+  }
+  switch (type){
+    case 0: { // LSL
+      if (amount >= 32){
+        return { val: 0, carry: amount === 32 ? (val & 1) : 0 };
+      }
+      const carry = (val >>> (32 - amount)) & 1;
+      return { val: (val << amount) >>> 0, carry };
+    }
+    case 1: { // LSR
+      if (amount >= 32){
+        return { val: 0, carry: amount === 32 ? ((val >>> 31) & 1) : 0 };
+      }
+      const carry = (val >>> (amount - 1)) & 1;
+      return { val: (val >>> amount) >>> 0, carry };
+    }
+    case 2: { // ASR
+      if (amount >= 32){
+        const sign = (val >>> 31) & 1;
+        return { val: sign ? 0xFFFFFFFF : 0, carry: sign };
+      }
+      const carry = (val >>> (amount - 1)) & 1;
+      const r = ((val | 0) >> amount) >>> 0;
+      return { val: r, carry };
+    }
+    case 3: { // ROR
+      const n = amount & 31;
+      if (n === 0){ return { val, carry: (val >>> 31) & 1 }; }
+      const carry = (val >>> (n - 1)) & 1;
+      const r = ((val >>> n) | (val << (32 - n))) >>> 0;
+      return { val: r, carry };
+    }
+  }
+  return { val, carry: 0 };
+}
+
+/* decode operand2 of data processing instruction */
+function operand2(instr, pcBase){
+  const I = (instr >>> 25) & 1;
+  if (I){
+    // immediate: 4-bit rotate * 2, applied to 8-bit value
+    const imm = instr & 0xFF;
+    const rot = ((instr >>> 8) & 0xF) * 2;
+    if (rot === 0) return { val: imm, carry: fget('C') };
+    const val = ((imm >>> rot) | (imm << (32 - rot))) >>> 0;
+    return { val, carry: (val >>> 31) & 1 };
+  } else {
+    // register-shifted: only immediate-shift supported (bit 4 = 0)
+    if ((instr >>> 4) & 1){
+      throw new Error('register-controlled shift not supported');
+    }
+    const rm = instr & 0xF;
+    const type = (instr >>> 5) & 0x3;
+    const amount = (instr >>> 7) & 0x1F;
+    return shiftImm(getReg(rm, pcBase), type, amount);
+  }
+}
+
+/* ─── flag helpers for ALU ─── */
+function setLogicalFlags(r, carry, S){
+  if (!S) return;
+  fset('Z', (r & 0xFFFFFFFF) === 0 ? 1 : 0);
+  fset('N', (r >>> 31) & 1);
+  fset('C', carry);
+}
+function setArithFlags(a, b, r, isSub, S){
+  if (!S) return;
+  fset('Z', (r & 0xFFFFFFFF) === 0 ? 1 : 0);
+  fset('N', (r >>> 31) & 1);
+  if (isSub){
+    fset('C', a >= b ? 1 : 0); // no borrow
+    fset('V', ((((a ^ b) & (a ^ r)) >>> 31) & 1));
+  } else {
+    fset('C', ((a + b) > 0xFFFFFFFF) ? 1 : 0);
+    fset('V', ((~(a ^ b) & (a ^ r)) >>> 31) & 1);
+  }
+}
+
+/* ─── output ─── */
+let output = '';
+function out(s){
+  output += s;
+  const trimmed = output.length > 240 ? output.slice(-240) : output;
+  const clean = trimmed.replace(/\r/g, '').replace(/\n/g, ' ↵ ');
+  $('#footOut').textContent = clean || '—';
+}
+
+/* ─── core execute ─── */
+function execDataProc(instr, pcBase, pcWritten){
+  const op = (instr >>> 21) & 0xF;
+  const S = (instr >>> 20) & 1;
+  const Rn = (instr >>> 16) & 0xF;
+  const Rd = (instr >>> 12) & 0xF;
+  const { val: op2, carry: shiftCarry } = operand2(instr, pcBase);
+  const a = getReg(Rn, pcBase);
+
+  const OPNAMES = ['AND','EOR','SUB','RSB','ADD','ADC','SBC','RSC',
+                   'TST','TEQ','CMP','CMN','ORR','MOV','BIC','MVN'];
+  let result = 0, logical = false, isSub = false, write = true, aForFlags = a, bForFlags = op2;
+
+  switch (op){
+    case 0x0: result = (a & op2) >>> 0; logical = true; break;        // AND
+    case 0x1: result = (a ^ op2) >>> 0; logical = true; break;        // EOR
+    case 0x2: result = (a - op2) >>> 0; isSub = true; break;          // SUB
+    case 0x3: result = (op2 - a) >>> 0; isSub = true; aForFlags = op2; bForFlags = a; break; // RSB
+    case 0x4: result = (a + op2) >>> 0; break;                        // ADD
+    case 0x5: result = (a + op2 + fget('C')) >>> 0; break;            // ADC (approx: V check still useful)
+    case 0x6: result = (a - op2 - (1 - fget('C'))) >>> 0; isSub = true; break; // SBC
+    case 0x7: result = (op2 - a - (1 - fget('C'))) >>> 0; isSub = true; aForFlags = op2; bForFlags = a; break; // RSC
+    case 0x8: result = (a & op2) >>> 0; logical = true; write = false; break;        // TST
+    case 0x9: result = (a ^ op2) >>> 0; logical = true; write = false; break;        // TEQ
+    case 0xA: result = (a - op2) >>> 0; isSub = true; write = false; break;          // CMP
+    case 0xB: result = (a + op2) >>> 0; write = false; break;                        // CMN
+    case 0xC: result = (a | op2) >>> 0; logical = true; break;                       // ORR
+    case 0xD: result = op2; logical = true; aForFlags = 0; break;                    // MOV
+    case 0xE: result = (a & (~op2 >>> 0)) >>> 0; logical = true; break;              // BIC
+    case 0xF: result = (~op2) >>> 0; logical = true; break;                          // MVN
+  }
+
+  const forceS = (op >= 0x8 && op <= 0xB); // TST/TEQ/CMP/CMN always set flags
+  const Seff = S || forceS;
+  if (logical) setLogicalFlags(result, shiftCarry, Seff);
+  else setArithFlags(aForFlags, bForFlags, result, isSub, Seff);
+
+  if (write) setReg(Rd, result, pcWritten);
+  return OPNAMES[op];
+}
+
+function execMultiply(instr, pcBase, pcWritten){
+  // MUL: cond 0000 00AS Rd 0000 Rs 1001 Rm   (A=0)
+  // MLA: cond 0000 00AS Rd Rn   Rs 1001 Rm   (A=1)
+  const A = (instr >>> 21) & 1;
+  const S = (instr >>> 20) & 1;
+  const Rd = (instr >>> 16) & 0xF;
+  const Rn = (instr >>> 12) & 0xF;
+  const Rs = (instr >>>  8) & 0xF;
+  const Rm = instr & 0xF;
+  const rm = getReg(Rm, pcBase);
+  const rs = getReg(Rs, pcBase);
+  let result = Math.imul(rm | 0, rs | 0) >>> 0;
+  if (A) result = (result + getReg(Rn, pcBase)) >>> 0;
+  setReg(Rd, result, pcWritten);
+  if (S){
+    fset('Z', result === 0 ? 1 : 0);
+    fset('N', (result >>> 31) & 1);
+  }
+  return A ? 'MLA' : 'MUL';
+}
+
+function execSingleDataTransfer(instr, pcBase, pcWritten){
+  // cond 01 I P U B W L Rn Rd offset(12)
+  const I = (instr >>> 25) & 1;
+  const P = (instr >>> 24) & 1;
+  const U = (instr >>> 23) & 1;
+  const B = (instr >>> 22) & 1;
+  const W = (instr >>> 21) & 1;
+  const L = (instr >>> 20) & 1;
+  const Rn = (instr >>> 16) & 0xF;
+  const Rd = (instr >>> 12) & 0xF;
+
+  // offset
+  let offset;
+  if (I){
+    // register-form: only immediate-shift supported (bit 4 = 0)
+    if ((instr >>> 4) & 1) throw new Error('reg-shift offset not supported');
+    const rm = instr & 0xF;
+    const type = (instr >>> 5) & 0x3;
+    const amount = (instr >>> 7) & 0x1F;
+    offset = shiftImm(getReg(rm, pcBase), type, amount).val;
+  } else {
+    offset = instr & 0xFFF;
+  }
+  const base = getReg(Rn, pcBase);
+  const effective = U ? ((base + offset) >>> 0) : ((base - offset) >>> 0);
+  const addr = P ? effective : base;
+
+  if (L){
+    if (B) setReg(Rd, memRd8(addr), pcWritten);
+    else   setReg(Rd, memRd32(addr), pcWritten);
+  } else {
+    const data = getReg(Rd, pcBase);
+    if (B) memWr8(addr, data & 0xFF);
+    else   memWr32(addr, data);
+  }
+  // writeback
+  if ((!P) || W){
+    if (Rn !== 15) cpu.r[Rn] = effective;
+  }
+  return L ? (B ? 'LDRB' : 'LDR') : (B ? 'STRB' : 'STR');
+}
+
+function execBlockTransfer(instr, pcBase, pcWritten){
+  // cond 100 P U S W L Rn register_list
+  const P = (instr >>> 24) & 1;
+  const U = (instr >>> 23) & 1;
+  const W = (instr >>> 21) & 1;
+  const L = (instr >>> 20) & 1;
+  const Rn = (instr >>> 16) & 0xF;
+  const list = instr & 0xFFFF;
+  const base = getReg(Rn, pcBase);
+  const regs = [];
+  for (let i=0; i<16; i++) if (list & (1 << i)) regs.push(i);
+  if (!regs.length) throw new Error('empty register list');
+  const n = regs.length;
+  // compute lowest address in the transfer
+  let start, end;
+  if (U){ start = P ? base + 4 : base; end = start + n*4; }
+  else  { end = P ? base : base + 4;   start = end - n*4; }
+  let addr = start;
+  for (const r of regs){
+    if (L) setReg(r, memRd32(addr), pcWritten);
+    else   memWr32(addr, getReg(r, pcBase));
+    addr += 4;
+  }
+  if (W){
+    const newBase = U ? (base + n*4) >>> 0 : (base - n*4) >>> 0;
+    if (Rn !== 15) cpu.r[Rn] = newBase;
+  }
+  return L ? 'LDM' : 'STM';
+}
+
+function execBranch(instr, pcBase, pcWritten){
+  const L = (instr >>> 24) & 1;
+  let off = sex(instr & 0xFFFFFF, 24) << 2;
+  if (L) cpu.r[14] = (pcBase + 4) >>> 0;
+  cpu.r[15] = ((pcBase + 8 + off) & 0xFFFFFFFF) >>> 0;
+  pcWritten.v = true;
+  return L ? 'BL' : 'B';
+}
+
+function execSWI(instr){
+  const n = instr & 0xFFFFFF;
+  // mini syscall table
+  if (n === 0x00){
+    cpu.halted = true; return 'SWI #0 (exit)';
+  }
+  if (n === 0x01){
+    const ch = cpu.r[0] & 0xFF;
+    out(String.fromCharCode(ch));
+    return 'SWI #1';
+  }
+  if (n === 0x02){
+    let p = cpu.r[0] >>> 0;
+    let guard = 0;
+    while (guard++ < 2048){
+      const b = memRd8(p++);
+      if (b === 0) break;
+      out(String.fromCharCode(b));
+    }
+    return 'SWI #2';
+  }
+  return 'SWI #'+n;
+}
+
+function step(){
+  if (cpu.halted) return false;
+  const pcBefore = cpu.r[15] >>> 0;
+  const instr = memRd32(pcBefore);
+  cpu.cycles++;
+
+  const cond = (instr >>> 28) & 0xF;
+  const pcWritten = { v: false };
+  let mn = '--';
+
+  if (condPasses(cond)){
+    const top = (instr >>> 25) & 0x7;
+    const isMul = ((instr & 0x0FC000F0) === 0x00000090);
+    if (isMul){
+      mn = execMultiply(instr, pcBefore, pcWritten);
+    } else if ((instr & 0x0C000000) === 0x00000000){
+      // data processing (immediate shift). Treat `cond 001 ...` as DP imm too.
+      mn = execDataProc(instr, pcBefore, pcWritten);
+    } else if ((instr & 0x0C000000) === 0x04000000){
+      mn = execSingleDataTransfer(instr, pcBefore, pcWritten);
+    } else if ((instr & 0x0E000000) === 0x08000000){
+      mn = execBlockTransfer(instr, pcBefore, pcWritten);
+    } else if ((instr & 0x0E000000) === 0x0A000000){
+      mn = execBranch(instr, pcBefore, pcWritten);
+    } else if ((instr & 0x0F000000) === 0x0F000000){
+      mn = execSWI(instr);
+    } else {
+      throw new Error('unimplemented encoding @ '+hex(pcBefore,8)+': '+hex(instr,8));
+    }
+  } else {
+    mn = '(cond skip)';
+  }
+  if (!pcWritten.v) cpu.r[15] = (pcBefore + 4) >>> 0;
+
+  // bus / chip visual
+  const opWord = hex(instr, 8);
+  const mnCore = mn.split(' ')[0];
+  $('#roAddr').textContent = hex(pcBefore, 8);
+  $('#roData').textContent = opWord;
+  $('#roInst').textContent = mnCore;
+  $('#opLabel').textContent = mnCore;
+  $('#chipMn').textContent = mnCore;
+  $('#chipOp').textContent = '0x' + opWord;
+  $('#phaseLabel').textContent = '— ' + mn + ' —';
+  pulse('busAddr'); pulsePGA(7, 'addr');
+  setTimeout(() => { pulse('busData'); pulsePGA(9, 'active'); }, 180);
+
+  renderAll();
+  return !cpu.halted;
+}
+
+/* ─── two-pass assembler ─── */
+const COND_NAMES = ['EQ','NE','CS','CC','MI','PL','VS','VC','HI','LS','GE','LT','GT','LE','AL'];
+const COND_ALIAS = { HS:'CS', LO:'CC' };
+const COND_MAP = {};
+COND_NAMES.forEach((n, i) => COND_MAP[n] = i);
+Object.entries(COND_ALIAS).forEach(([k,v]) => COND_MAP[k] = COND_MAP[v]);
+
+const DP_OPS = ['AND','EOR','SUB','RSB','ADD','ADC','SBC','RSC','TST','TEQ','CMP','CMN','ORR','MOV','BIC','MVN'];
+const DP_MAP = Object.fromEntries(DP_OPS.map((n,i)=>[n,i]));
+
+const SHIFT_TYPE = { LSL:0, LSR:1, ASR:2, ROR:3 };
+
+function parseReg(tok){
+  const t = tok.trim().toLowerCase();
+  if (t === 'sp') return 13;
+  if (t === 'lr') return 14;
+  if (t === 'pc') return 15;
+  const m = t.match(/^r([0-9]|1[0-5])$/);
+  if (!m) throw new Error('not a register: '+tok);
+  return Number(m[1]);
+}
+
+function parseNum(tok){
+  let s = tok.trim();
+  if (s.startsWith('#')) s = s.slice(1).trim();
+  const neg = s.startsWith('-');
+  if (neg) s = s.slice(1).trim();
+  const chMatch = s.match(/^'(\\.|.)'$/);
+  if (chMatch){
+    let c = chMatch[1];
+    if (c.startsWith('\\')){
+      const esc = c[1];
+      const map = { n:10, r:13, t:9, '0':0, '\\':92, "'":39, '"':34 };
+      if (!(esc in map)) throw new Error('bad escape '+c);
+      return (neg ? -1 : 1) * map[esc];
+    }
+    return (neg ? -1 : 1) * c.charCodeAt(0);
+  }
+  let v;
+  if (/^0x/i.test(s)) v = parseInt(s.slice(2), 16);
+  else if (/^0b/i.test(s)) v = parseInt(s.slice(2), 2);
+  else v = parseInt(s, 10);
+  if (isNaN(v)) throw new Error('bad number: '+tok);
+  return (neg ? -v : v) | 0;
+}
+
+function resolveExpr(tok, labels){
+  const t = tok.trim();
+  if (t.startsWith('#')) return parseNum(t);
+  if (/^'(\\.|.)'$/.test(t)) return parseNum(t);
+  if (/^-?0[xb]/i.test(t) || /^-?\d/.test(t)) return parseNum(t);
+  // label
+  const name = t.toUpperCase();
+  if (!(name in labels)) throw new Error('unknown symbol: '+t);
+  return labels[name];
+}
+
+/* encode a 32-bit immediate as ARM 8-bit value + 4-bit rotate; returns {imm, rot} or null */
+function encodeArmImm(v){
+  v = v >>> 0;
+  for (let r=0; r<16; r++){
+    const rot = r * 2;
+    const rotated = rot === 0 ? v : ((v << rot) | (v >>> (32 - rot))) >>> 0;
+    if ((rotated & 0xFFFFFF00) === 0) return { imm: rotated & 0xFF, rot: r };
+  }
+  return null;
+}
+
+/* operand splitter — respects brackets, braces, strings */
+function splitOperands(s){
+  const parts = [];
+  let depth = 0, inStr = null, cur = '';
+  for (let i=0; i<s.length; i++){
+    const ch = s[i];
+    if (inStr){
+      cur += ch;
+      if (ch === '\\' && i+1 < s.length){ cur += s[++i]; continue; }
+      if (ch === inStr) inStr = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'"){ inStr = ch; cur += ch; continue; }
+    if (ch === '[' || ch === '{'){ depth++; cur += ch; continue; }
+    if (ch === ']' || ch === '}'){ depth--; cur += ch; continue; }
+    if (ch === ',' && depth === 0){ parts.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
+}
+
+/* decode a shift tail like "LSL #3" into {type, amount}; undefined → no shift */
+function parseShiftTail(tok){
+  const m = tok.toUpperCase().match(/^(LSL|LSR|ASR|ROR)\s*#(.+)$/);
+  if (!m) return null;
+  return { type: SHIFT_TYPE[m[1]], amount: m[2] };
+}
+
+/* Parse a data-processing operand2 string and produce 12-bit field encoded.
+   Returns { I, field } where I is the 25th bit. */
+function encodeOperand2(tokens, labels){
+  // tokens: either ['#imm'] / ['#imm', '-imm'] (not common) / ['Rm'] / ['Rm','LSL #x']
+  const first = tokens[0];
+  if (first.startsWith('#') || /^-?\d/.test(first) || /^-?0[xb]/i.test(first)){
+    const v = resolveExpr(first, labels) >>> 0;
+    const enc = encodeArmImm(v);
+    if (!enc) throw new Error('immediate 0x'+hex(v,8)+' not encodable as ARM imm');
+    return { I: 1, field: (enc.rot << 8) | enc.imm };
+  }
+  // register
+  const rm = parseReg(first);
+  if (tokens.length === 1){
+    return { I: 0, field: rm };
+  }
+  const sh = parseShiftTail(tokens[1]);
+  if (!sh) throw new Error('bad shift: '+tokens[1]);
+  const amount = resolveExpr(sh.amount, labels) & 0x1F;
+  return { I: 0, field: (amount << 7) | (sh.type << 5) | rm };
+}
+
+/* parse "[Rn]" / "[Rn, #imm]" / "[Rn], #imm" / "[Rn, #imm]!" into {Rn, P, U, W, offset} */
+function parseMemOperand(rest, labels){
+  const s = rest.trim();
+  const m = s.match(/^\[(.+?)\](!?)(.*)$/);
+  if (!m) throw new Error('bad memory operand: '+rest);
+  const inner = m[1];
+  const bang = m[2] === '!';
+  const trailing = m[3].trim();
+  const innerParts = splitOperands(inner);
+  const Rn = parseReg(innerParts[0]);
+  if (trailing){
+    // post-indexed: [Rn], #imm
+    if (!trailing.startsWith(',')) throw new Error('expected comma after ]');
+    const postParts = splitOperands(trailing.slice(1));
+    const v = resolveExpr(postParts[0], labels) | 0;
+    const U = v >= 0 ? 1 : 0;
+    return { Rn, P:0, U, W:0, offset: Math.abs(v) & 0xFFF, immForm: true };
+  }
+  if (innerParts.length === 1){
+    return { Rn, P:1, U:1, W:0, offset: 0, immForm: true };
+  }
+  // pre-indexed: [Rn, #imm] or [Rn, ±Rm{,shift}]
+  const rest2 = innerParts.slice(1).join(', ');
+  const second = innerParts[1].trim();
+  if (second.startsWith('#') || /^-?\d/.test(second) || /^-?0[xb]/i.test(second)){
+    const v = resolveExpr(second, labels) | 0;
+    const U = v >= 0 ? 1 : 0;
+    return { Rn, P:1, U, W: bang ? 1 : 0, offset: Math.abs(v) & 0xFFF, immForm: true };
+  }
+  // register offset — minimal support without shift
+  throw new Error('register offset not supported: '+rest);
+}
+
+/* parse "{r0, r1-r3, lr}" into bitmask */
+function parseRegList(tok){
+  const m = tok.trim().match(/^\{(.+)\}$/);
+  if (!m) throw new Error('bad register list: '+tok);
+  let mask = 0;
+  const parts = m[1].split(',').map(s => s.trim());
+  for (const p of parts){
+    if (p.includes('-')){
+      const [a,b] = p.split('-').map(s => parseReg(s.trim()));
+      const lo = Math.min(a,b), hi = Math.max(a,b);
+      for (let r=lo; r<=hi; r++) mask |= (1<<r);
+    } else {
+      mask |= (1 << parseReg(p));
+    }
+  }
+  return mask;
+}
+
+/* assemble top-level */
+function assemble(source){
+  const lines = source.split('\n');
+  const labels = {};
+  let origin = 0x8000;
+  let addr = origin;
+
+  // pool entries: { value|label, lineNo, consumers:[] }
+  const poolEntries = [];   // { expr }
+  const items = [];         // { lineNo, addr, kind: 'instr'|'data'|'ldrlit', ... }
+
+  // pass 1
+  for (let li=0; li<lines.length; li++){
+    let line = lines[li].replace(/[@;].*$/, '').trim();
+    if (!line) continue;
+
+    // label (optionally with trailing content)
+    const labMatch = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.*)$/);
+    if (labMatch){
+      labels[labMatch[1].toUpperCase()] = addr;
+      line = labMatch[2].trim();
+      if (!line) continue;
+    }
+
+    // directive?
+    const spaceIdx = line.search(/\s/);
+    let mnRaw, restStr;
+    if (spaceIdx === -1){ mnRaw = line; restStr = ''; }
+    else { mnRaw = line.slice(0, spaceIdx); restStr = line.slice(spaceIdx+1).trim(); }
+    const mn = mnRaw.toUpperCase();
+
+    if (mn === '.ORG'){
+      origin = resolveExpr(restStr, labels) >>> 0;
+      addr = origin;
+      continue;
+    }
+    if (mn === '.WORD'){
+      const parts = splitOperands(restStr);
+      items.push({ kind:'data', addr, lineNo: li+1, bytes: null, words: parts });
+      addr += parts.length * 4;
+      continue;
+    }
+    if (mn === '.BYTE' || mn === '.ASCII' || mn === '.ASCIZ'){
+      const parts = splitOperands(restStr);
+      const bytes = [];
+      for (const p of parts){
+        if (/^["']/.test(p)){
+          const q = p[0];
+          if (p[p.length-1] !== q) throw new Error('line '+(li+1)+': unterminated string');
+          for (let k=1; k<p.length-1; k++){
+            const c = p[k];
+            if (c === '\\' && k+1 < p.length-1){
+              const esc = p[++k];
+              const map = { n:10, r:13, t:9, '0':0, '\\':92, '"':34, "'":39 };
+              if (!(esc in map)) throw new Error('bad escape \\'+esc);
+              bytes.push(map[esc]);
+            } else bytes.push(c.charCodeAt(0));
+          }
+        } else {
+          bytes.push(resolveExpr(p, labels) & 0xFF);
+        }
+      }
+      if (mn === '.ASCIZ') bytes.push(0);
+      items.push({ kind:'data', addr, lineNo: li+1, bytes });
+      addr += bytes.length;
+      continue;
+    }
+    if (mn === '.ALIGN'){
+      const al = restStr ? parseNum(restStr) : 4;
+      const step = 1 << al;
+      while (addr % step) addr++;
+      continue;
+    }
+
+    // instruction (always 4 bytes)
+    items.push({ kind:'instr', addr, lineNo: li+1, mn, restStr });
+    addr += 4;
+  }
+
+  // reserve space for literal pool at end (collected during pass 2)
+  // we don't know size yet — pass 2 may allocate entries
+  // For simplicity, we do pass 2 first (to collect pool), then append.
+
+  // pass 2
+  const image = new Uint8Array(0x10000);
+  const lineForAddr = {};
+  const poolAddrs = []; // addr for each pool entry
+  const poolBase = (addr + 3) & ~3; // word-align pool
+  let poolCursor = poolBase;
+
+  function getOrAddPool(exprStr){
+    // dedup by raw expression
+    for (let i=0; i<poolEntries.length; i++){
+      if (poolEntries[i].expr === exprStr) return poolAddrs[i];
+    }
+    poolEntries.push({ expr: exprStr });
+    const a = poolCursor;
+    poolAddrs.push(a);
+    poolCursor += 4;
+    return a;
+  }
+
+  for (const it of items){
+    lineForAddr[it.addr] = it.lineNo;
+    if (it.kind === 'data'){
+      if (it.bytes){
+        for (let k=0;k<it.bytes.length;k++) image[(it.addr+k) & 0xFFFF] = it.bytes[k];
+      } else if (it.words){
+        for (let k=0;k<it.words.length;k++){
+          const v = resolveExpr(it.words[k], labels) >>> 0;
+          const a = (it.addr + k*4) & 0xFFFF;
+          image[a]   = v & 0xFF;
+          image[a+1] = (v >>> 8) & 0xFF;
+          image[a+2] = (v >>> 16) & 0xFF;
+          image[a+3] = (v >>> 24) & 0xFF;
+        }
+      }
+      continue;
+    }
+    try {
+      const bytes = encodeInstr(it.mn, it.restStr, it.addr, labels, getOrAddPool);
+      for (let k=0;k<4;k++) image[(it.addr+k) & 0xFFFF] = bytes[k];
+    } catch (e){
+      throw new Error('line '+it.lineNo+': '+e.message);
+    }
+  }
+
+  // emit pool
+  for (let i=0; i<poolEntries.length; i++){
+    const v = resolveExpr(poolEntries[i].expr, labels) >>> 0;
+    const a = poolAddrs[i] & 0xFFFF;
+    image[a]   = v & 0xFF;
+    image[a+1] = (v >>> 8) & 0xFF;
+    image[a+2] = (v >>> 16) & 0xFF;
+    image[a+3] = (v >>> 24) & 0xFF;
+    lineForAddr[poolAddrs[i]] = null;
+  }
+
+  return { image, origin, labels, lineForAddr, poolEnd: poolCursor };
+}
+
+/* mnemonic parse: returns {op, cond, S, extra?} or throws */
+const DP_RE = /^(AND|EOR|SUB|RSB|ADD|ADC|SBC|RSC|TST|TEQ|CMP|CMN|ORR|MOV|BIC|MVN)(EQ|NE|CS|HS|CC|LO|MI|PL|VS|VC|HI|LS|GE|LT|GT|LE|AL)?(S)?$/;
+const MUL_RE = /^(MUL|MLA)(EQ|NE|CS|HS|CC|LO|MI|PL|VS|VC|HI|LS|GE|LT|GT|LE|AL)?(S)?$/;
+const LS_RE  = /^(LDR|STR)(EQ|NE|CS|HS|CC|LO|MI|PL|VS|VC|HI|LS|GE|LT|GT|LE|AL)?(B)?$/;
+const LM_RE  = /^(LDM|STM)(EQ|NE|CS|HS|CC|LO|MI|PL|VS|VC|HI|LS|GE|LT|GT|LE|AL)?(IA|IB|DA|DB|FD|FA|ED|EA)$/;
+const B_RE   = /^(BL|B)(EQ|NE|CS|HS|CC|LO|MI|PL|VS|VC|HI|LS|GE|LT|GT|LE|AL)?$/;
+const SW_RE  = /^SWI(EQ|NE|CS|HS|CC|LO|MI|PL|VS|VC|HI|LS|GE|LT|GT|LE|AL)?$/;
+
+function parseMn(mn){
+  // longest-priority order
+  let m;
+  if ((m = mn.match(MUL_RE))) return { cls:'MUL', op:m[1], cond: condVal(m[2]), S: !!m[3] };
+  if ((m = mn.match(LM_RE))) return { cls:'LM', op:m[1], cond: condVal(m[2]), mode: m[3] };
+  if ((m = mn.match(LS_RE))) return { cls:'LS', op:m[1], cond: condVal(m[2]), B: !!m[3] };
+  if ((m = mn.match(DP_RE))) return { cls:'DP', op:m[1], cond: condVal(m[2]), S: !!m[3] };
+  if ((m = mn.match(B_RE)))  return { cls:'B',  op:m[1], cond: condVal(m[2]) };
+  if ((m = mn.match(SW_RE))) return { cls:'SW', cond: condVal(m[1]) };
+  throw new Error('unknown mnemonic: '+mn);
+}
+function condVal(s){ return s ? COND_MAP[s] : 0xE; }
+
+function encodeInstr(mn, restStr, addr, labels, getOrAddPool){
+  const info = parseMn(mn);
+  const operands = restStr ? splitOperands(restStr) : [];
+  const cond = info.cond;
+  let w = cond << 28;
+
+  switch (info.cls){
+    case 'DP': {
+      const opIdx = DP_MAP[info.op];
+      let Rd = 0, Rn = 0;
+      let op2Parts;
+      if (opIdx === 0xD || opIdx === 0xF){ // MOV, MVN — Rd, operand2
+        Rd = parseReg(operands[0]);
+        op2Parts = operands.slice(1);
+      } else if (opIdx >= 0x8 && opIdx <= 0xB){ // TST/TEQ/CMP/CMN — Rn, operand2
+        Rn = parseReg(operands[0]);
+        op2Parts = operands.slice(1);
+      } else {
+        Rd = parseReg(operands[0]);
+        Rn = parseReg(operands[1]);
+        op2Parts = operands.slice(2);
+      }
+      const { I, field } = encodeOperand2(op2Parts, labels);
+      const S = (opIdx >= 0x8 && opIdx <= 0xB) ? 1 : (info.S ? 1 : 0);
+      w |= (I << 25) | (opIdx << 21) | (S << 20) | (Rn << 16) | (Rd << 12) | (field & 0xFFF);
+      break;
+    }
+    case 'MUL': {
+      const Rd = parseReg(operands[0]);
+      const Rm = parseReg(operands[1]);
+      const Rs = parseReg(operands[2]);
+      const Rn = info.op === 'MLA' ? parseReg(operands[3]) : 0;
+      const A = info.op === 'MLA' ? 1 : 0;
+      const S = info.S ? 1 : 0;
+      w |= (A << 21) | (S << 20) | (Rd << 16) | (Rn << 12) | (Rs << 8) | 0x90 | Rm;
+      break;
+    }
+    case 'LS': {
+      const Rd = parseReg(operands[0]);
+      // LDR Rd, =expr — literal pool
+      if (info.op === 'LDR' && operands[1] && operands[1].startsWith('=')){
+        const expr = operands[1].slice(1).trim();
+        const poolAddr = getOrAddPool(expr);
+        const off = poolAddr - (addr + 8);
+        if (off < -4095 || off > 4095) throw new Error('literal out of range');
+        const U = off >= 0 ? 1 : 0;
+        const imm12 = Math.abs(off) & 0xFFF;
+        // cond 01 0 P U B W L Rn Rd imm12  ; P=1, I=0, B=0, W=0, L=1, Rn=15 (PC)
+        w |= (0x01 << 26) | (1 << 24) | (U << 23) | (0 << 22) | (0 << 21) | (1 << 20) | (15 << 16) | (Rd << 12) | imm12;
+        break;
+      }
+      // normal addressing
+      const rest = operands.slice(1).join(', ');
+      const m = parseMemOperand(rest, labels);
+      const B = info.B ? 1 : 0;
+      const L = info.op === 'LDR' ? 1 : 0;
+      const I = 0; // immediate offset form only
+      w |= (0x01 << 26) | (I << 25) | (m.P << 24) | (m.U << 23) | (B << 22) | (m.W << 21) | (L << 20)
+         | (m.Rn << 16) | (Rd << 12) | (m.offset & 0xFFF);
+      break;
+    }
+    case 'LM': {
+      const basePart = operands[0];
+      const bang = basePart.endsWith('!');
+      const Rn = parseReg(bang ? basePart.slice(0, -1) : basePart);
+      const list = parseRegList(operands[1]);
+      const L = info.op === 'LDM' ? 1 : 0;
+      // mode mapping (stack-mnemonic → PUStr for LDM/STM)
+      // For LDM: FD=IA(P=0,U=1), FA=DA, ED=IB(P=1,U=1), EA=DB
+      // For STM: FD=DB(P=1,U=0), FA=IB, ED=DA, EA=IA
+      const MODE = (() => {
+        const direct = { IA:[0,1], IB:[1,1], DA:[0,0], DB:[1,0] };
+        if (direct[info.mode]) return direct[info.mode];
+        // stack-notation mapping differs by L
+        if (L){
+          const map = { FD:[0,1], FA:[0,0], ED:[1,1], EA:[1,0] };
+          return map[info.mode];
+        } else {
+          const map = { FD:[1,0], FA:[1,1], ED:[0,0], EA:[0,1] };
+          return map[info.mode];
+        }
+      })();
+      const [P, U] = MODE;
+      const W = bang ? 1 : 0;
+      w |= (0x04 << 25) | (P << 24) | (U << 23) | (0 << 22) | (W << 21) | (L << 20) | (Rn << 16) | (list & 0xFFFF);
+      break;
+    }
+    case 'B': {
+      const target = resolveExpr(operands[0], labels);
+      const off = (target - (addr + 8)) >> 2;
+      if (off < -0x800000 || off > 0x7FFFFF) throw new Error('branch out of range');
+      const L = info.op === 'BL' ? 1 : 0;
+      w |= (0x05 << 25) | (L << 24) | (off & 0xFFFFFF);
+      break;
+    }
+    case 'SW': {
+      const imm = (operands[0] ? resolveExpr(operands[0], labels) : 0) & 0xFFFFFF;
+      w |= (0x0F << 24) | imm;
+      break;
+    }
+  }
+
+  return [w & 0xFF, (w >>> 8) & 0xFF, (w >>> 16) & 0xFF, (w >>> 24) & 0xFF];
+}
+
+/* ─── chip (PGA) ─── */
+const CHIP = { bodyX:240, bodyY:80, bodyW:520, bodyH:460 };
 function buildChip(){
   const body = $('#chipBody'), pga = $('#pgaLayer'),
         labels = $('#labelLayer'), bus = $('#busLayer');
   body.innerHTML = pga.innerHTML = labels.innerHTML = bus.innerHTML = '';
-
-  // outer rings + body
   body.insertAdjacentHTML('beforeend',
     `<rect class="body-ring" x="${CHIP.bodyX-14}" y="${CHIP.bodyY-14}"
        width="${CHIP.bodyW+28}" height="${CHIP.bodyH+28}" rx="6"/>
      <rect class="body" x="${CHIP.bodyX}" y="${CHIP.bodyY}"
-       width="${CHIP.bodyW}" height="${CHIP.bodyH}" rx="4"/>`);
-
-  // corner pin-1 mark
-  body.insertAdjacentHTML('beforeend',
-    `<circle cx="${CHIP.bodyX + 18}" cy="${CHIP.bodyY + 18}" r="4"
+       width="${CHIP.bodyW}" height="${CHIP.bodyH}" rx="4"/>
+     <circle cx="${CHIP.bodyX + 18}" cy="${CHIP.bodyY + 18}" r="4"
        fill="#061009" stroke="var(--amber)" stroke-width="1.2"/>`);
-
-  // Pin-grid array: pins around the edge in two concentric rings
-  // Outer ring (padding = 24), inner ring (padding = 40), ~21 per side outer, ~19 inner
   const pinR = 4;
-  const makePGA = (pad, countPerSide, ringName) => {
+  const makeRing = (pad, cps, name) => {
     const x0 = CHIP.bodyX + pad, x1 = CHIP.bodyX + CHIP.bodyW - pad;
     const y0 = CHIP.bodyY + pad, y1 = CHIP.bodyY + CHIP.bodyH - pad;
     pga.insertAdjacentHTML('beforeend',
       `<rect class="pga-ring" x="${x0-2}" y="${y0-2}"
          width="${x1-x0+4}" height="${y1-y0+4}" rx="3"/>`);
-    for (let i=0; i<countPerSide; i++){
-      const t = i / (countPerSide - 1);
-      // top
+    for (let i=0; i<cps; i++){
+      const t = i / (cps - 1);
       pga.insertAdjacentHTML('beforeend',
-        `<circle class="pga" data-ring="${ringName}" r="${pinR}"
-           cx="${x0 + t*(x1-x0)}" cy="${y0}"/>`);
-      // bottom
-      pga.insertAdjacentHTML('beforeend',
-        `<circle class="pga" data-ring="${ringName}" r="${pinR}"
+        `<circle class="pga" data-ring="${name}" r="${pinR}"
+           cx="${x0 + t*(x1-x0)}" cy="${y0}"/>
+         <circle class="pga" data-ring="${name}" r="${pinR}"
            cx="${x0 + t*(x1-x0)}" cy="${y1}"/>`);
-      // left (skip corners to avoid duplicates)
-      if (i > 0 && i < countPerSide-1){
+      if (i > 0 && i < cps-1){
         pga.insertAdjacentHTML('beforeend',
-          `<circle class="pga" data-ring="${ringName}" r="${pinR}"
-             cx="${x0}" cy="${y0 + t*(y1-y0)}"/>`);
-        pga.insertAdjacentHTML('beforeend',
-          `<circle class="pga" data-ring="${ringName}" r="${pinR}"
+          `<circle class="pga" data-ring="${name}" r="${pinR}"
+             cx="${x0}" cy="${y0 + t*(y1-y0)}"/>
+           <circle class="pga" data-ring="${name}" r="${pinR}"
              cx="${x1}" cy="${y0 + t*(y1-y0)}"/>`);
       }
     }
   };
-  makePGA(24, 12, 'outer');
-  makePGA(44, 10, 'inner');
+  makeRing(24, 12, 'outer');
+  makeRing(44, 10, 'inner');
 
   labels.insertAdjacentHTML('beforeend',
     `<text class="title" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + 86}">ACORN · ARM1 · CMOS</text>
-     <text class="mn" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH/2 + 10}" id="chipMn">MOV</text>
+     <text class="mn" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH/2 + 10}" id="chipMn">NOP</text>
      <text class="ophex" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH/2 + 46}" id="chipOp">0xE1A00000</text>
      <text class="brand-mk" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH - 60}">© 1985 · 32‑BIT RISC · PGA‑84</text>`);
 
@@ -475,10 +1316,10 @@ function buildChip(){
      <text class="bus-lbl" x="60" y="110">ADDRESS · A0–A25</text>
      <text class="bus-lbl" x="810" y="490">DATA · D0–D31</text>`);
 }
-buildChip();
 
 function pulse(id){
   const el = document.getElementById(id);
+  if (!el) return;
   el.classList.remove('active'); void el.getBoundingClientRect(); el.classList.add('active');
 }
 function pulsePGA(count, cls){
@@ -488,84 +1329,226 @@ function pulsePGA(count, cls){
   pick.forEach(i => {
     const p = pads[i];
     p.classList.add(cls);
-    setTimeout(() => p.classList.remove(cls), 480);
+    setTimeout(() => p.classList.remove(cls), 460);
   });
 }
 
-/* ─── synthetic trace ─── */
-// ARM1-era data processing instructions, shown as hex encodings
-const OPS = [
-  { mn:'MOV',  hex:0xE1A00001, reg:0,  phase:'MOV r0, r1' },
-  { mn:'ADD',  hex:0xE0820003, reg:0,  phase:'ADD r0, r2, r3' },
-  { mn:'SUB',  hex:0xE2411001, reg:1,  phase:'SUB r1, r1, #1' },
-  { mn:'CMP',  hex:0xE3500000, reg:null, phase:'CMP r0, #0' },
-  { mn:'B',    hex:0xEAFFFFFE, reg:15, phase:'B label' },
-  { mn:'BL',   hex:0xEB000010, reg:14, phase:'BL func' },
-  { mn:'LDR',  hex:0xE5912000, reg:2,  phase:'LDR r2, [r1]' },
-  { mn:'STR',  hex:0xE5832000, reg:null, phase:'STR r2, [r3]' },
-  { mn:'AND',  hex:0xE0040005, reg:0,  phase:'AND r0, r4, r5' },
-  { mn:'ORR',  hex:0xE1800001, reg:0,  phase:'ORR r0, r0, r1' },
-  { mn:'EOR',  hex:0xE0200001, reg:0,  phase:'EOR r0, r0, r1' },
-  { mn:'MUL',  hex:0xE0000291, reg:0,  phase:'MUL r0, r1, r2' },
-  { mn:'LDM',  hex:0xE8BD4030, reg:13, phase:'LDMIA sp!, {..}' },
-  { mn:'STM',  hex:0xE92D4030, reg:13, phase:'STMDB sp!, {..}' },
-  { mn:'SWI',  hex:0xEF000011, reg:null, phase:'SWI #11 · exit' },
-  { mn:'NOP',  hex:0xE1A00000, reg:null, phase:'MOV r0, r0' },
-];
-let step = 0;
-function tick(){
-  const op = OPS[step++ % OPS.length];
-  $('#chipMn').textContent = op.mn;
-  $('#chipOp').textContent = '0x'+op.hex.toString(16).toUpperCase().padStart(8,'0');
-  $('#opLabel').textContent = op.mn;
-  $('#phaseLabel').textContent = '— ' + op.phase + ' —';
-  $('#roInst').textContent = op.mn;
-  $('#roAddr').textContent = hex(state.r[15], 8);
-  $('#roData').textContent = op.hex.toString(16).toUpperCase().padStart(8,'0');
-
-  pulse('busAddr'); pulsePGA(8, 'addr');
-  setTimeout(() => { pulse('busData'); pulsePGA(10, 'active'); }, 320);
-
-  state.cycles += 1 + ((Math.random()*3)|0);
-  $('#cycLabel').textContent = state.cycles;
-  state.r[15] = (state.r[15] + 4) >>> 0;
-  $('#pcLabel').textContent = hex(state.r[15], 8);
-  $('#rPC').textContent = hex(state.r[15], 8);
-
-  if (op.reg !== null && op.reg !== undefined){
-    setReg(op.reg, (state.r[op.reg] + ((Math.random()*0x10000)|0)) >>> 0);
+const RNAMES = ['r0','r1','r2','r3','r4','r5','r6','r7',
+                'r8','r9','r10','r11','r12','sp','lr','pc'];
+function buildRegs(){
+  const el = $('#regs');
+  el.innerHTML = '';
+  for (let i=0; i<16; i++){
+    const name = RNAMES[i];
+    const kind = (i === 15) ? 'pc' : (i === 13 ? 'sp' : '');
+    const lblCls = (i === 13 || i === 14) ? 's' : 'a';
+    const alt = (i === 13) ? ' · r13' : (i === 14) ? ' · r14' : (i === 15) ? ' · r15' : '';
+    el.insertAdjacentHTML('beforeend',
+      `<div class="reg" data-r="${i}">
+         <div class="lbl ${lblCls}">${name}${alt}</div>
+         <div class="val ${kind}" id="v${i}">${hex(cpu.r[i],8)}</div>
+       </div>`);
   }
-
-  ['N','Z','C','V'].forEach(f => {
-    if (Math.random() < 0.3) fset(f, Math.random() < 0.5);
-  });
-
-  refreshMem();
 }
 
-/* ─── memory view (words) ─── */
-const memRows = $('#memRows');
-function refreshMem(){
-  const base = state.r[15] & ~0x0F;
+let prevRegs = null;
+function renderRegs(){
+  for (let i=0; i<16; i++){
+    const el = document.getElementById('v'+i);
+    el.textContent = hex(cpu.r[i], 8);
+  }
+  $('#rPC').textContent = hex(cpu.r[15], 8);
+  $('#rCPSR').textContent = hex(cpu.cpsr, 8);
+  $('#pcLabel').textContent = hex(cpu.r[15], 8);
+  $('#cycLabel').textContent = cpu.cycles;
+  if (prevRegs){
+    for (let i=0; i<16; i++){
+      if (prevRegs[i] !== cpu.r[i]){
+        const w = $(`.reg[data-r="${i}"]`);
+        if (w){ w.classList.remove('flash'); void w.offsetWidth; w.classList.add('flash'); }
+      }
+    }
+  }
+  prevRegs = Array.from(cpu.r);
+}
+
+function renderFlags(){
+  for (const f of ['N','Z','C','V','I','F','T']){
+    const el = $(`.flag[data-f="${f}"]`);
+    if (el) el.classList.toggle('on', !!fget(f));
+  }
+}
+
+function renderMem(){
+  const base = cpu.r[15] & ~0x0F;
   $('#memBase').textContent = '@ ' + hex(base, 8);
+  const rows = $('#memRows');
   let out = '';
   for (let r=0; r<6; r++){
     const rowAddr = (base + r*16) >>> 0;
     let cells = `<div class="adr">${hex(rowAddr,8)}</div>`;
     for (let c=0; c<4; c++){
       const a = (rowAddr + c*4) >>> 0;
-      // deterministic pseudo-content
-      const w = (((a * 2654435761) >>> 0) ^ 0xDEADBEEF) >>> 0;
-      const isPC = (a === state.r[15]);
-      cells += `<div class="w ${isPC?'pc':''}">${hex(w,8)}</div>`;
+      const w = memRd32(a);
+      const isPC = (a === cpu.r[15]);
+      const isSP = (a === (cpu.r[13] & 0xFFFC));
+      const cls = isPC ? 'w pc' : (isSP ? 'w sp' : 'w');
+      cells += `<div class="${cls}">${hex(w,8)}</div>`;
     }
     out += `<div class="row">${cells}</div>`;
   }
-  memRows.innerHTML = out;
+  rows.innerHTML = out;
 }
-refreshMem();
 
-setInterval(tick, 900);
+const SRC_STATE = { text: SAMPLES.sum, lineForAddr: {} };
+function renderSource(){
+  const lines = SRC_STATE.text.split('\n');
+  const codeEl = $('#code'), gutter = $('#gutter');
+  const activeLine = SRC_STATE.lineForAddr?.[cpu.r[15]] || 0;
+  let gutterHtml = '', codeHtml = '';
+  for (let i=0; i<lines.length; i++){
+    const n = i+1;
+    const isActive = n === activeLine;
+    gutterHtml += `<div class="${isActive?'active':''}">${n}</div>`;
+    codeHtml += `<span class="ln ${isActive?'active':''}">${highlight(lines[i])||' '}</span>`;
+  }
+  gutter.innerHTML = gutterHtml;
+  if (document.activeElement !== codeEl){
+    codeEl.innerHTML = codeHtml;
+  }
+}
+function highlight(line){
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if (/^\s*[@;]/.test(line)) return `<span class="tok-com">${esc(line)}</span>`;
+  let s = esc(line);
+  s = s.replace(/([@;]).*/g, m => `<span class="tok-com">${m}</span>`);
+  s = s.replace(/"[^"]*"/g, m => `<span class="tok-str">${m}</span>`);
+  s = s.replace(/'(\\.|.)'/g, m => `<span class="tok-str">${m}</span>`);
+  s = s.replace(/(\.[A-Za-z]+)/g, m => `<span class="tok-dir">${m}</span>`);
+  s = s.replace(/\b(AND|EOR|SUB|RSB|ADD|ADC|SBC|RSC|TST|TEQ|CMP|CMN|ORR|MOV|BIC|MVN|MUL|MLA|LDR|STR|LDM|STM|B|BL|BX|SWI|NOP|LSL|LSR|ASR|ROR|RRX)[A-Z]{0,3}\b/g,
+    m => `<span class="tok-mn">${m}</span>`);
+  s = s.replace(/\b(r[0-9]|r1[0-5]|sp|lr|pc)\b/gi,
+    m => `<span class="tok-reg">${m}</span>`);
+  s = s.replace(/#?(0x[0-9A-Fa-f]+|0b[01]+|\d+)/g,
+    m => `<span class="tok-num">${m}</span>`);
+  s = s.replace(/^([A-Za-z_][A-Za-z0-9_]*):/,
+    m => `<span class="tok-lbl">${m}</span>`);
+  return s;
+}
+
+function setStatus(text, kind=''){
+  $('#statusText').textContent = text;
+  $('#statusDot').className = 'status-dot ' + (kind || '');
+}
+function setFootErr(e){ $('#footErr').textContent = e || ''; }
+function setFootSys(m){ $('#footSys').textContent = m; }
+
+function renderAll(){
+  renderRegs(); renderFlags(); renderMem(); renderSource();
+}
+
+function doAssemble(){
+  try {
+    setFootErr('');
+    const result = assemble(SRC_STATE.text);
+    cpu.mem.fill(0);
+    for (let i=0; i<0x10000; i++) cpu.mem[i] = result.image[i];
+    SRC_STATE.lineForAddr = result.lineForAddr;
+    // reset CPU
+    cpu.r.fill(0);
+    cpu.r[13] = 0xFFFC; // SP
+    cpu.r[15] = result.origin;
+    cpu.cpsr = 0x600000D3;
+    cpu.halted = false;
+    cpu.cycles = 0;
+    output = ''; $('#footOut').textContent = '—';
+    prevRegs = null;
+    setStatus('READY', 'idle');
+    setFootSys('assembled · pool @ ' + hex(result.poolEnd, 8));
+    $('#asmStatus').textContent = 'OK';
+    renderAll();
+  } catch (e){
+    setFootErr(e.message);
+    setFootSys('asm error');
+    $('#asmStatus').textContent = 'ERR';
+    console.error(e);
+  }
+}
+
+function doStep(){
+  if (cpu.halted){ setFootSys('halted'); return; }
+  try {
+    setStatus('STEP','idle');
+    step();
+    if (cpu.halted) setStatus('HALT','halt');
+  } catch (e){
+    setFootErr(e.message);
+    setStatus('FAULT','halt');
+    cpu.halted = true;
+  }
+}
+
+let running = false, runTimer = null;
+function doRun(){
+  if (running){ stopRun(); return; }
+  if (cpu.halted) return;
+  running = true;
+  setStatus('RUN','');
+  $('#btnRun').textContent = 'Pause';
+  const hz = currentHz();
+  const period = Math.max(2, Math.floor(1000 / hz));
+  const per = Math.max(1, Math.floor(hz/30));
+  runTimer = setInterval(() => {
+    try {
+      for (let i=0; i<per; i++){
+        if (cpu.halted){ stopRun(); break; }
+        step();
+      }
+    } catch (e){
+      setFootErr(e.message);
+      stopRun();
+      setStatus('FAULT','halt');
+      cpu.halted = true;
+    }
+  }, period);
+}
+function stopRun(){
+  running = false;
+  if (runTimer){ clearInterval(runTimer); runTimer = null; }
+  $('#btnRun').textContent = 'Run';
+  setStatus(cpu.halted ? 'HALT' : 'IDLE', cpu.halted ? 'halt' : 'idle');
+}
+function doReset(){
+  stopRun();
+  doAssemble();
+}
+
+function currentHz(){
+  const v = Number($('#speed').value);
+  const hz = Math.round(Math.pow(2, v/10));
+  $('#speedV').textContent = hz + ' Hz';
+  return hz;
+}
+
+function loadSample(key){
+  SRC_STATE.text = SAMPLES[key] || SAMPLES.sum;
+  $('#code').textContent = SRC_STATE.text;
+  renderSource();
+}
+
+$$('.sample-bar button').forEach(b => b.addEventListener('click', () => loadSample(b.dataset.sample)));
+$('#btnAsm').addEventListener('click', doAssemble);
+$('#btnStep').addEventListener('click', doStep);
+$('#btnRun').addEventListener('click', doRun);
+$('#btnReset').addEventListener('click', doReset);
+$('#speed').addEventListener('input', () => { currentHz(); });
+$('#code').addEventListener('input', () => { SRC_STATE.text = $('#code').innerText; });
+
+buildChip();
+buildRegs();
+loadSample('sum');
+doAssemble();
+currentHz();
 </script>
 </body>
 </html>
